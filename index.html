@@ -1,101 +1,533 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="viewport" content="initial-scale=1, width=device-width" />
-    <!-- __COLOR_LIGHT__ / __COLOR_DARK__ are replaced at dev/build time by the
-         inject-design-tokens plugin in vite.config.ts (source: src/styles/colors.ts). -->
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="__COLOR_LIGHT__" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="__COLOR_DARK__" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'"
-    />
-    <!--
-      Anti-FOUC: the head script selects the saved MUI mode before first paint.
-      Match both html and body to that choice: MUI CssBaseline may initially
-      render its light body background while the saved mode is still resolving.
-      The system-color fallback also covers unavailable localStorage / no JS.
-      CSP allows the inline style and script via 'unsafe-inline'.
-    -->
-    <style>
-      html[data-mui-color-scheme='light'],
-      html[data-mui-color-scheme='light'] body {
-        background-color: __COLOR_LIGHT__;
-      }
-      html[data-mui-color-scheme='dark'],
-      html[data-mui-color-scheme='dark'] body {
-        background-color: __COLOR_DARK__;
-      }
-      @media (prefers-color-scheme: dark) {
-        html:not([data-mui-color-scheme='light']),
-        html:not([data-mui-color-scheme='light']) body {
-          background-color: __COLOR_DARK__;
-        }
-      }
-      /* View Transitions API (theme toggle): the UA default root cross-fade
-         (~250ms) feels abrupt; slow it with a smooth ease-in-out. */
-      ::view-transition-old(root),
-      ::view-transition-new(root) {
-        animation-duration: 500ms;
-        animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-      }
-      /* View Transitions API (theme toggle): disable the root cross-fade under
-         reduced-motion. Navbar also skips startViewTransition entirely. */
-      @media (prefers-reduced-motion: reduce) {
-        ::view-transition-old(root),
-        ::view-transition-new(root) {
-          animation: none;
-        }
-      }
-    </style>
-    <script>
-      (function () {
-        try {
-          // MUI's modeStorageKey is 'mui-mode' (what useColorScheme().setMode
-          // writes); 'mui-color-scheme' is a different key this app never uses.
-          // Resolve 'system' against the OS preference pre-paint.
-          var mode = localStorage.getItem('mui-mode') || 'system';
-          var scheme =
-            mode === 'light' || mode === 'dark'
-              ? mode
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
-          document.documentElement.setAttribute('data-mui-color-scheme', scheme);
-        } catch (e) {}
-      })();
-    </script>
-    <title>RaymondzyLei's HomePage</title>
-    <meta
-      name="description"
-      content="Personal homepage of RaymondzyLei — student, developer, and competition medalist. Skills, academic achievements, projects, and contact."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="RaymondzyLei's HomePage" />
-    <meta
-      property="og:description"
-      content="Student & developer portfolio — skills, achievements, and contact."
-    />
-    <meta property="og:url" content="https://raymondzylei.me" />
-    <meta property="og:image" content="https://raymondzylei.me/avatar.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Zhangyue Lei",
-        "url": "https://raymondzylei.me",
-        "image": "https://raymondzylei.me/avatar.jpg",
-        "jobTitle": "Student & Developer",
-        "sameAs": ["https://github.com/RaymondzyLei", "https://x.com/RaymondzyLei"]
-      }
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Raymond Lei</title>
+  <meta name="description" content="Raymond Lei 的个人主页。中国科学技术大学少年班学院计算机科学与技术专业，华夏计算机科技英才班，大二本科生。Raymond Lei, a second-year computer science student at USTC." />
+  <meta name="theme-color" content="#F7F8FA" />
+  <meta property="og:title" content="Raymond Lei" />
+  <meta property="og:description" content="Raymond Lei, a second-year student in the Huaxia Honors Program in Computer Science and Technology at USTC’s School of the Gifted Young." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.raymondzylei.me/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("lang"); } catch (e) {}
+      var lang = saved || (navigator.language && navigator.language.toLowerCase().indexOf("zh") === 0 ? "zh" : "en");
+      var root = document.documentElement;
+      root.dataset.lang = lang;
+      root.lang = lang === "zh" ? "zh-CN" : "en";
+    })();
+  </script>
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <a class="skip" href="#main"><span lang="zh-CN">跳到正文</span><span lang="en">Skip to content</span></a>
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="Raymond Lei">Raymond Lei</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about"><span lang="zh-CN">关于</span><span lang="en">About</span></a>
+      <a href="#projects"><span lang="zh-CN">项目</span><span lang="en">Projects</span></a>
+      <a href="#research"><span lang="zh-CN">研究</span><span lang="en">Research</span></a>
+      <a href="#awards"><span lang="zh-CN">奖项</span><span lang="en">Awards</span></a>
+      <a href="#notes"><span lang="zh-CN">笔记</span><span lang="en">Notes</span></a>
+      <a href="#contact"><span lang="zh-CN">联系</span><span lang="en">Contact</span></a>
+    </nav>
+    <button class="nav__lang" type="button" id="lang-toggle" aria-label="Switch language / 切换语言">
+      <i class="ico" data-icon="translate" aria-hidden="true"></i>
+      <span lang="zh-CN">EN</span><span lang="en">中文</span>
+    </button>
+    <button class="nav__toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+      <span class="nav__bars" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </header>
+
+  <div class="menu" id="menu">
+    <nav aria-label="Mobile">
+      <a href="#about" style="--i:0"><span lang="zh-CN">关于</span><span lang="en">About</span></a>
+      <a href="#projects" style="--i:1"><span lang="zh-CN">项目</span><span lang="en">Projects</span></a>
+      <a href="#research" style="--i:2"><span lang="zh-CN">研究</span><span lang="en">Research</span></a>
+      <a href="#awards" style="--i:3"><span lang="zh-CN">奖项</span><span lang="en">Awards</span></a>
+      <a href="#notes" style="--i:4"><span lang="zh-CN">笔记</span><span lang="en">Notes</span></a>
+      <a href="#contact" style="--i:5"><span lang="zh-CN">联系</span><span lang="en">Contact</span></a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <h1 class="hero__name" aria-label="RaymondzyLei">
+          <span class="mask"><span class="rise" style="--d:0ms">Raymond</span></span>
+          <span class="hero__dot enter" style="--d:45ms">zy</span>
+          <span class="mask"><span class="rise" style="--d:90ms">Lei</span></span>
+        </h1>
+
+        <div class="hero__body">
+          <div class="hero__copy enter" style="--d:360ms">
+            <p class="lead">
+              <span lang="zh-CN">中国科学技术大学少年班学院<wbr />计算机科学与技术专业，华夏计算机科技英才班，大二本科生</span>
+              <span lang="en">Second-year undergraduate in the Huaxia Honors Program in Computer Science and Technology at USTC’s School of the Gifted Young.</span>
+            </p>
+            <div class="actions">
+              <a class="btn btn--primary" href="#contact">
+                <span lang="zh-CN">联系我</span><span lang="en">Contact Me</span>
+              </a>
+              <a class="btn btn--ghost" href="https://github.com/RaymondzyLei" rel="noopener">
+                <i class="ico" data-icon="github-logo" aria-hidden="true"></i>GitHub
+              </a>
+            </div>
+          </div>
+
+          <dl class="facts enter" style="--d:480ms">
+            <div>
+              <dt><span lang="zh-CN">所在地</span><span lang="en">Based in</span></dt>
+              <dd><span lang="zh-CN">合肥</span><span lang="en">Hefei</span> <time id="clock" datetime="">--:--</time></dd>
+            </div>
+            <div>
+              <dt><span lang="zh-CN">学校</span><span lang="en">School</span></dt>
+              <dd><span lang="zh-CN">中国科学技术大学少年班学院</span><span lang="en">School of the Gifted Young, USTC</span></dd>
+            </div>
+            <div>
+              <dt><span lang="zh-CN">常用语言</span><span lang="en">Languages</span></dt>
+              <dd>C++, Python, Rust, TypeScript</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="tagline">
+      <figure class="wrap">
+        <blockquote class="tagline__text" id="tagline"><span lang="zh-CN"></span><span lang="en"></span></blockquote>
+        <figcaption class="tagline__author" id="quote-author"><span lang="zh-CN"></span><span lang="en"></span></figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-h">
+      <div class="wrap split">
+        <div class="about__side">
+          <h2 id="about-h"><span lang="zh-CN">关于</span><span lang="en">About</span></h2>
+          <img class="avatar" src="/avatar.webp" width="240" height="240" alt="Raymond Lei"
+            srcset="/avatar.webp 240w, /avatar-2x.webp 480w, /avatar-1080.webp 1080w"
+            sizes="(min-width: 768px) 240px, calc(100vw - 48px)" />
+        </div>
+        <div>
+          <div class="prose">
+            <p>
+              <span lang="zh-CN">我是雷章越，英文名 Raymond，于2025年至今就读于中国科学技术大学少年班学院计算机科学与技术专业，华夏计算机科技英才班，现为大二本科生，GPA3.74/4.30；2026年5‑7月参与新加坡国立大学计算学院暑期研习班；2023‑2025年就读于广州市第六中学。<br />曾获 2026 年全国大学生计算机系统能力大赛二等奖、2025‑2026 年CCF算法能力竞赛总决赛及区域赛二等奖、2024 年全国中学生物理竞赛省赛一等奖、2024 年全国中学生数学竞赛预赛三等奖。</span>
+              <span lang="en">I’m Zhangyue Lei, and I go by Raymond. I joined USTC’s School of the Gifted Young in 2025 and am now a second-year student in the Huaxia Honors Program in Computer Science and Technology. My GPA is 3.74/4.30. From May to July 2026, I attended a summer program at the National University of Singapore’s School of Computing. I studied at Guangzhou No. 6 Middle School from 2023 to 2025.<br />I won second prize in the 2026 National College Computer System Development Capability Competition and in both the regional round and the national final of the 2025–2026 CCF China Algorithm Capability Competition. In 2024, I won first prize in the provincial round of the Chinese Physics Olympiad and third prize in the preliminary round of the Chinese Mathematical Olympiad.</span>
+            </p>
+            <p>
+              <span lang="zh-CN">我对前沿科技有很强的好奇心，想把学到的理论用来解决真实的问题：从难用的教务系统，到 RISC-V 教学操作系统上的 Agent 内核扩展。</span>
+              <span lang="en">I am curious about frontier technology and want to use theory on real problems: from an academic system that is hard to use, to agent native kernel extensions for a RISC‑V teaching operating system.</span>
+            </p>
+          </div>
+
+          <dl class="skills">
+            <div>
+              <dt><span lang="zh-CN">编程语言</span><span lang="en">Programming</span></dt>
+              <dd><span lang="zh-CN">C++、Python、Rust、TypeScript</span><span lang="en">C++, Python, Rust and TypeScript</span></dd>
+            </div>
+            <div>
+              <dt><span lang="zh-CN">开发工具</span><span lang="en">Tools</span></dt>
+              <dd>Git, Docker, FastAPI, Redis, Claude Code, oh-my-pi, Codex, Orca</dd>
+            </div>
+            <div>
+              <dt><span lang="zh-CN">语言</span><span lang="en">Languages</span></dt>
+              <dd><span lang="zh-CN">普通话（母语），粤语（流畅），英语（TOFEL 97）</span><span lang="en">Mandarin (native), Cantonese (fluent), English (TOEFL 97)</span></dd>
+            </div>
+          </dl>
+
+          <ol class="timeline">
+            <li>
+              <p class="timeline__date"><span lang="zh-CN">2025 年至今</span><span lang="en">2025 to present</span></p>
+              <div>
+                <h3><span lang="zh-CN">计算机科学与技术 工学学士</span><span lang="en">B.Eng. in Computer Science and Technology</span></h3>
+                <p class="timeline__place"><span lang="zh-CN">中国科学技术大学少年班学院，合肥</span><span lang="en">School of the Gifted Young, USTC, Hefei</span></p>
+                <p><span lang="zh-CN">打下了扎实的计算机基础课程功底，积极参加学科竞赛，并自主学习前沿计算机科学知识。</span><span lang="en">A solid footing in core computer science courses, active in academic competitions, and learning frontier topics independently.</span></p>
+              </div>
+            </li>
+            <li>
+              <p class="timeline__date"><span lang="zh-CN">2026 年至今</span><span lang="en">2026 to present</span></p>
+              <div>
+                <h3><span lang="zh-CN">金融学辅修</span><span lang="en">Minor in Finance</span></h3>
+                <p class="timeline__place"><span lang="zh-CN">中国科学技术大学管理学院，合肥</span><span lang="en">School of Management, USTC, Hefei</span></p>
+                <p><span lang="zh-CN">通过微观经济学、公司金融和金融计量经济学等核心课程，打牢金融定量分析基础，并结合计算机科学背景，探索量化交易和金融科技等交叉领域。</span><span lang="en">Building a rigorous quantitative foundation in finance through core coursework in microeconomics, corporate finance, and financial econometrics, while leveraging my computer science background to explore interdisciplinary topics such as quantitative trading and fintech.</span></p>
+              </div>
+            </li>
+            <li>
+              <p class="timeline__date"><span lang="zh-CN">2026 年 5 月至 7 月</span><span lang="en">May to July 2026</span></p>
+              <div>
+                <h3><span lang="zh-CN">计算机程序的构造和解释（SICP）</span><span lang="en">Structure and Interpretation of Computer Programs (SICP)</span></h3>
+                <p class="timeline__place"><span lang="zh-CN">新加坡国立大学计算学院暑期研习班</span><span lang="en">National University of Singapore, School of Computing summer program</span></p>
+                <p><span lang="zh-CN">聚焦基础编程范式与计算思维，深入理解函数式编程、递归求解以及计算机科学的数学基础。</span><span lang="en">Fundamental programming paradigms and computational thinking: functional programming, recursive problem solving, and the mathematical foundations of computer science.</span></p>
+                <a class="inline" href="/files/nus-sicp-certificate.pdf" rel="noopener"><span lang="zh-CN">证书</span><span lang="en">Certificate</span><i class="ico" data-icon="arrow-up-right" aria-hidden="true"></i></a>
+              </div>
+            </li>
+            <li>
+              <p class="timeline__date"><span lang="zh-CN">2023 至 2025 年</span><span lang="en">2023 to 2025</span></p>
+              <div>
+                <h3><span lang="zh-CN">高中</span><span lang="en">Senior high school</span></h3>
+                <p class="timeline__place"><span lang="zh-CN">广州市第六中学，广州</span><span lang="en">Guangzhou No.6 Middle School, Guangzhou</span></p>
+                <p><span lang="zh-CN">物理与数学成绩优异，理科综合成绩名列前茅。</span><span lang="en">Strong results in physics and mathematics, and among the top students in the sciences.</span></p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-h">
+      <div class="wrap">
+        <h2 id="projects-h" class="section__title"><span lang="zh-CN">项目</span><span lang="en">Projects</span></h2>
+
+        <div class="showcase">
+          <ul class="showcase__list">
+            <li>
+              <a class="row" href="https://class-arrange.raymondzylei.me" rel="noopener" data-i="0">
+                <span class="row__head">
+                  <span class="row__name">class-arrange</span>
+                  <i class="ico row__arrow" data-icon="arrow-up-right" aria-hidden="true"></i>
+                </span>
+                <span class="row__desc">
+                  <span lang="zh-CN">USTC 选课工具。解决教务系统难用、选课结果不直观的问题：按多维度筛选课程，检测时间冲突，生成可视化课表，并接入 icourse.club 评分与培养方案。</span>
+                  <span lang="en">A course selection and scheduling tool for USTC. It fixes a hard to use academic system: filter courses by many dimensions, detect time conflicts, build a visual timetable, with icourse.club ratings and curriculum plans.</span>
+                </span>
+                <span class="row__meta">React, TypeScript <span class="row__sep" aria-hidden="true"></span> 19 stars</span>
+              </a>
+            </li>
+            <li>
+              <a class="row" href="https://pypi.org/project/ustc-tools/" rel="noopener" data-i="1">
+                <span class="row__head">
+                  <span class="row__name">tools-at-USTC</span>
+                  <i class="ico row__arrow" data-icon="arrow-up-right" aria-hidden="true"></i>
+                </span>
+                <span class="row__desc">
+                  <span lang="zh-CN">校园系统的异步 Python SDK 与业务库。覆盖统一身份认证、教务、二课、体育场馆、学习空间和教学平台。</span>
+                  <span lang="en">Async Python SDK and workflow library for campus systems: single sign on, academic affairs, second classroom, sports venues, study spaces and the teaching platform.</span>
+                </span>
+                <span class="row__meta">Python</span>
+              </a>
+            </li>
+            <li>
+              <a class="row" href="https://github.com/RaymondzyLei/RzyL-generals-io" rel="noopener" data-i="2">
+                <span class="row__head">
+                  <span class="row__name">generals.io bot</span>
+                  <i class="ico row__arrow" data-icon="arrow-up-right" aria-hidden="true"></i>
+                </span>
+                <span class="row__desc">
+                  <span lang="zh-CN">对 generals.io 官方 Bot 接口的调研，以及机器人实验。</span>
+                  <span lang="en">Research into the official generals.io bot interface, and bot experiments.</span>
+                </span>
+                <span class="row__meta">JavaScript</span>
+              </a>
+            </li>
+            <li>
+              <a class="row" href="https://github.com/RaymondzyLei/the-book-of-answers" rel="noopener" data-i="3">
+                <span class="row__head">
+                  <span class="row__name">the-book-of-answers</span>
+                  <i class="ico row__arrow" data-icon="arrow-up-right" aria-hidden="true"></i>
+                </span>
+                <span class="row__desc">
+                  <span lang="zh-CN">答案之书的网页版：提出一个问题，翻开一页。</span>
+                  <span lang="en">A web version of the Book of Answers: ask a question, open a page.</span>
+                </span>
+                <span class="row__meta">TypeScript</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="showcase__preview" aria-hidden="true">
+            <div class="frame">
+              <figure class="slide" data-i="0">
+                <img src="/img/class-arrange.webp" width="1200" height="654" loading="lazy" alt="" />
+              </figure>
+              <div class="slide slide--pkgs" data-i="1">
+                <p><b>ustc-sdk</b><span lang="zh-CN">用户独立的校园系统客户端</span><span lang="en">Per user clients for campus systems</span></p>
+                <p><b>ustc-tools</b><span lang="zh-CN">二课报名、空间预约、教学平台提交</span><span lang="en">Activity signup, space booking, submissions</span></p>
+                <p><b>ustc-tools[monitor]</b><span lang="zh-CN">可选的定时监控</span><span lang="en">Optional scheduled monitoring</span></p>
+              </div>
+              <div class="slide slide--board" data-i="2">
+                <div class="board" id="board"></div>
+              </div>
+              <div class="slide slide--book" data-i="3">
+                <p class="book__title">The Book<br />of Answers</p>
+                <p class="book__hint"><span lang="zh-CN">提出一个问题，翻开一页。</span><span lang="en">Ask a question, open a page.</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-h">
+      <div class="wrap split">
+        <h2 id="research-h"><span lang="zh-CN">研究</span><span lang="en">Research</span></h2>
+        <div class="res-list">
+          <details class="res" open>
+            <summary>
+              <span class="res__title"><span lang="zh-CN">NexOS Agent-OS：面向 RISC-V 教学操作系统的 Agent 原生内核扩展</span><span lang="en">NexOS Agent-OS: agent native kernel extensions for a RISC‑V teaching OS</span></span>
+              <span class="res__meta"><span lang="zh-CN">2026 年 3 月至 8 月</span><span lang="en">March to August 2026</span> <span class="row__sep" aria-hidden="true"></span> RISC‑V, AgentFS, QEMU</span>
+              <span class="plus" aria-hidden="true"><i></i><i></i></span>
+            </summary>
+            <ul class="res__body">
+              <li><span lang="zh-CN">设计内核级 Agent 抽象：基于能力的身份、进程独立的 Context 空间、结构化 Tool Call，以及支持心跳、IPC、文件事件和优先级加老化机制的事件驱动 Loop。</span><span lang="en">Designed a kernel level agent abstraction: capability based identity, a per process Context space, structured Tool Calls, and an event driven Loop with heartbeat, IPC, file events, and priority plus aging.</span></li>
+              <li><span lang="zh-CN">扩展文件系统，实现 AgentFS 语义属性、索引与批量元数据操作。在 20 次 QEMU 启动中做 10 个区块的 AB/BA 实验，元数据开销降低 3.98 倍（提速 74.9%，0 次失败）。</span><span lang="en">Extended the filesystem with AgentFS semantic attributes, indexing, and batch metadata operations. A 10 block AB/BA experiment over 20 QEMU boots cut metadata cost 3.98 times (74.9% faster, 0 failures).</span></li>
+              <li><span lang="zh-CN">构建四角色 ReproLab 可复现研究流水线，以 SHA 256 绑定证据；AgentOS 路径相较应用层索引提速 16.2 倍，并实现了 virtio serial LLM 代理。</span><span lang="en">Built the four role ReproLab reproducible research pipeline with SHA 256 evidence binding. The AgentOS path was 16.2 times faster than application level indexing, and I implemented a virtio serial LLM proxy.</span></li>
+              <li><span lang="zh-CN">获得全国大学生计算机系统能力大赛全国二等奖。</span><span lang="en">Won Second Prize in the National College Computer System Development Capability Competition.</span></li>
+            </ul>
+          </details>
+
+          <details class="res">
+            <summary>
+              <span class="res__title"><span lang="zh-CN">基于蒸馏引导量化的 RetinaMNIST 医学图像分类 ViT 压缩</span><span lang="en">ViT compression for RetinaMNIST via distillation guided quantization</span></span>
+              <span class="res__meta"><span lang="zh-CN">2026 年 4 月</span><span lang="en">April 2026</span> <span class="row__sep" aria-hidden="true"></span> ViT, GPTQ, AWQ</span>
+              <span class="plus" aria-hidden="true"><i></i><i></i></span>
+            </summary>
+            <ul class="res__body">
+              <li><span lang="zh-CN">构建用于 RetinaMNIST 糖尿病视网膜病变分级的轻量级 ViT Small 分类器，结合知识蒸馏与 GPTQ、AWQ 低比特量化。</span><span lang="en">Built a lightweight ViT Small classifier for diabetic retinopathy grading on RetinaMNIST, combining knowledge distillation with GPTQ and AWQ low bit quantization.</span></li>
+              <li><span lang="zh-CN">把全精度教师模型的知识蒸馏到量化学生模型，在 4 比特压缩下恢复精度，F1 分数保持在基线之上。</span><span lang="en">Distilled a full precision teacher into a quantized student, recovering accuracy under 4 bit compression and keeping F1 above the baseline.</span></li>
+              <li><span lang="zh-CN">在第二届 CCF 算法能力大赛全国决赛 AI 赛道的模型轻量化挑战中，成绩位居参赛队伍前列。</span><span lang="en">Ranked near the top of the participating teams in the model lightweighting challenge, AI track, at the national final of the 2nd China Algorithm Capability Competition.</span></li>
+            </ul>
+          </details>
+
+          <details class="res">
+            <summary>
+              <span class="res__title"><span lang="zh-CN">CS229 深度学习作业：PyTorch 与 Burn 双框架实现</span><span lang="en">CS229 deep learning assignments in PyTorch and Burn</span></span>
+              <span class="res__meta"><span lang="zh-CN">2026 年 3 月至 7 月</span><span lang="en">March to July 2026</span> <span class="row__sep" aria-hidden="true"></span> PyTorch, Python, Burn, Rust</span>
+              <span class="plus" aria-hidden="true"><i></i><i></i></span>
+            </summary>
+            <ul class="res__body">
+              <li><span lang="zh-CN">分别用 Python 的 PyTorch 与 Rust 的 Burn 框架实现深度学习模型，对比两种语言在深度学习任务中的实践。</span><span lang="en">Implemented the same deep learning models in PyTorch (Python) and Burn (Rust), and compared how the two languages handle deep learning work.</span></li>
+              <li><span lang="zh-CN">积累了训练与评估深度学习模型的实践经验，并理解神经网络的底层原理。</span><span lang="en">Gained hands on experience training and evaluating models, and a grounding in how neural networks work underneath.</span></li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="awards" aria-labelledby="awards-h">
+      <div class="wrap">
+        <h2 id="awards-h" class="section__title"><span lang="zh-CN">奖项</span><span lang="en">Awards</span></h2>
+
+        <div class="showcase">
+          <ul class="showcase__list">
+            <li>
+              <a class="row row--award" href="/files/csdc-2026-certificate.pdf" rel="noopener" data-i="0">
+                <span class="row__head">
+                  <span class="row__name"><span lang="zh-CN">全国大学生计算机系统能力大赛全国二等奖</span><span lang="en">Second Prize, National College Computer System Development Capability Competition</span></span>
+                  <i class="ico row__arrow" data-icon="arrow-up-right" aria-hidden="true"></i>
+                </span>
+                <span class="row__desc"><span lang="zh-CN">国家级，2026 届，操作系统设计赛功能挑战赛道</span><span lang="en">National level, 2026 session, Operating System Design, Functional Challenge track</span></span>
+                <span class="row__meta"><span lang="zh-CN">2026 年夏</span><span lang="en">Summer 2026</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="row row--award" href="/files/cacc-final-certificate.pdf" rel="noopener" data-i="1">
+                <span class="row__head">
+                  <span class="row__name"><span lang="zh-CN">CCF 算法能力大赛决赛银奖（二等奖）</span><span lang="en">Silver Medal (Second Prize), China Algorithm Capability Competition, final</span></span>
+                  <i class="ico row__arrow" data-icon="arrow-up-right" aria-hidden="true"></i>
+                </span>
+                <span class="row__desc"><span lang="zh-CN">国家级，第二届，本科一年级期间</span><span lang="en">National level, 2nd session, first year of undergraduate study</span></span>
+                <span class="row__meta"><span lang="zh-CN">2026 年春</span><span lang="en">Spring 2026</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="row row--award" href="/files/cacc-regional-certificate.pdf" rel="noopener" data-i="2">
+                <span class="row__head">
+                  <span class="row__name"><span lang="zh-CN">CCF 算法能力大赛区域赛二等奖</span><span lang="en">Second Prize, China Algorithm Capability Competition, regional</span></span>
+                  <i class="ico row__arrow" data-icon="arrow-up-right" aria-hidden="true"></i>
+                </span>
+                <span class="row__desc"><span lang="zh-CN">国家级，第二届，本科一年级期间</span><span lang="en">National level, 2nd session, first year of undergraduate study</span></span>
+                <span class="row__meta"><span lang="zh-CN">2025 年秋</span><span lang="en">Fall 2025</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="row row--award" href="/files/ustc-hackathon-certificate.pdf" rel="noopener" data-i="3">
+                <span class="row__head">
+                  <span class="row__name"><span lang="zh-CN">中国科大少年班学院 × 深度机智物理智能开放黑客松第二名</span><span lang="en">Second Place, USTC School of the Gifted Young × Deepcybo Physical AI Open Hackathon</span></span>
+                  <i class="ico row__arrow" data-icon="arrow-up-right" aria-hidden="true"></i>
+                </span>
+                <span class="row__desc"><span lang="zh-CN">团队二等奖</span><span lang="en">Second Prize, team award</span></span>
+                <span class="row__meta"><span lang="zh-CN">2026 年 12 月</span><span lang="en">December 2026</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="row row--award" href="/files/kunpeng-hpc-certificate.pdf" rel="noopener" data-i="4">
+                <span class="row__head">
+                  <span class="row__name"><span lang="zh-CN">鲲鹏高性能计算开发者认证</span><span lang="en">Kunpeng High Performance Computing Developer Certification</span></span>
+                  <i class="ico row__arrow" data-icon="arrow-up-right" aria-hidden="true"></i>
+                </span>
+                <span class="row__desc"><span lang="zh-CN">华为，入门级</span><span lang="en">Huawei, entry level</span></span>
+                <span class="row__meta"><span lang="zh-CN">2026 年 11 月</span><span lang="en">November 2026</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="row row--award" href="/files/kunpeng-app-certificate.pdf" rel="noopener" data-i="5">
+                <span class="row__head">
+                  <span class="row__name"><span lang="zh-CN">鲲鹏应用开发者认证</span><span lang="en">Kunpeng Application Developer Certification</span></span>
+                  <i class="ico row__arrow" data-icon="arrow-up-right" aria-hidden="true"></i>
+                </span>
+                <span class="row__desc"><span lang="zh-CN">华为，入门级</span><span lang="en">Huawei, entry level</span></span>
+                <span class="row__meta"><span lang="zh-CN">2026 年 11 月</span><span lang="en">November 2026</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="row row--award" href="/files/cpho-2024-certificate.pdf" rel="noopener" data-i="6">
+                <span class="row__head">
+                  <span class="row__name"><span lang="zh-CN">全国中学生物理竞赛一等奖</span><span lang="en">First Prize, Chinese Physics Olympiad</span></span>
+                  <i class="ico row__arrow" data-icon="arrow-up-right" aria-hidden="true"></i>
+                </span>
+                <span class="row__desc"><span lang="zh-CN">省级，第 41 届，高中期间</span><span lang="en">Provincial level, 41st session, senior high school</span></span>
+                <span class="row__meta"><span lang="zh-CN">2024 年，高二</span><span lang="en">2024, Senior 2</span></span>
+              </a>
+            </li>
+            <li>
+              <div class="row row--award" data-i="7">
+                <span class="row__head">
+                  <span class="row__name"><span lang="zh-CN">全国中学生数学竞赛三等奖</span><span lang="en">Third Prize, Chinese Mathematical Olympiad</span></span>
+                </span>
+                <span class="row__desc"><span lang="zh-CN">初赛，2024 届，高中期间</span><span lang="en">Preliminary round, 2024 session, senior high school</span></span>
+                <span class="row__meta"><span lang="zh-CN">2024 年，高二</span><span lang="en">2024, Senior 2</span></span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="showcase__preview" aria-hidden="true">
+            <div class="frame frame--cert">
+              <figure class="slide slide--cert" data-i="0">
+                <img src="/img/award-csdc-2026.webp" width="1100" height="778" loading="lazy" alt="" />
+              </figure>
+              <figure class="slide slide--cert" data-i="1">
+                <img src="/img/award-cacc-final.webp" width="778" height="1100" loading="lazy" alt="" />
+              </figure>
+              <figure class="slide slide--cert" data-i="2">
+                <img src="/img/award-cacc-regional.webp" width="786" height="1100" loading="lazy" alt="" />
+              </figure>
+              <figure class="slide slide--cert" data-i="3">
+                <img src="/img/award-ustc-hackathon.webp" width="1100" height="770" loading="lazy" alt="" />
+              </figure>
+              <figure class="slide slide--cert" data-i="4">
+                <img src="/img/award-kunpeng-hpc.webp" width="1100" height="852" loading="lazy" alt="" />
+              </figure>
+              <figure class="slide slide--cert" data-i="5">
+                <img src="/img/award-kunpeng-app.webp" width="1100" height="852" loading="lazy" alt="" />
+              </figure>
+              <figure class="slide slide--cert" data-i="6">
+                <img src="/img/award-cpho-2024.webp" width="778" height="1100" loading="lazy" alt="" />
+              </figure>
+              <div class="slide slide--text" data-i="7">
+                <p class="cert__title"><span lang="zh-CN">全国中学生<br />数学竞赛<br />三等奖</span><span lang="en">Chinese<br />Mathematical<br />Olympiad<br />Third Prize</span></p>
+                <p class="cert__hint"><span lang="zh-CN">初赛，2024 年，高二</span><span lang="en">Preliminary round, 2024, Senior 2</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="notes" aria-labelledby="notes-h">
+      <div class="wrap split">
+        <h2 id="notes-h"><span lang="zh-CN">笔记</span><span lang="en">Notes</span></h2>
+        <ul class="notes">
+          <li>
+            <a class="note" href="https://github.com/RaymondzyLei/learn-rust" rel="noopener">
+              <span class="note__name"><span lang="zh-CN">Rust 学习记录</span><span lang="en">Learning Rust</span></span>
+              <span class="note__meta">Rust</span>
+              <i class="ico" data-icon="arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a class="note" href="https://github.com/RaymondzyLei/learn-ml" rel="noopener">
+              <span class="note__name"><span lang="zh-CN">机器学习学习记录</span><span lang="en">Learning machine learning</span></span>
+              <span class="note__meta">Python</span>
+              <i class="ico" data-icon="arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a class="note" href="https://github.com/RaymondzyLei/my-note-ustc" rel="noopener">
+              <span class="note__name"><span lang="zh-CN">中国科大课程与竞赛笔记</span><span lang="en">USTC course and contest notes</span></span>
+              <span class="note__meta">C++</span>
+              <i class="ico" data-icon="arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a class="note" href="https://github.com/RaymondzyLei/luogu" rel="noopener">
+              <span class="note__name"><span lang="zh-CN">洛谷题解</span><span lang="en">Luogu solutions</span></span>
+              <span class="note__meta">C++</span>
+              <i class="ico" data-icon="arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--last" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <h2 id="contact-h" class="contact__title">
+          <span lang="zh-CN">有想法，或者只是想认识一下？</span>
+          <span lang="en">Have an idea, or just want to say hello?</span>
+        </h2>
+        <p class="lead">
+          <span lang="zh-CN">欢迎通过以下任何渠道联系我，我乐意交流，也愿意探讨合作。</span>
+          <span lang="en">Reach out through any of these channels. I am glad to talk, and to discuss working together.</span>
+        </p>
+        <div class="actions">
+          <a class="btn btn--primary" id="mail-primary" href="mailto:raymond.zy.lei@outlook.com">
+            <i class="ico" data-icon="envelope-simple" aria-hidden="true"></i>raymond.zy.lei@outlook.com
+          </a>
+          <button class="btn btn--ghost" type="button" id="copy-email">
+            <i class="ico" data-icon="copy" aria-hidden="true"></i>
+            <span lang="zh-CN">复制邮箱</span><span lang="en">Copy email</span>
+          </button>
+          <span class="status" id="copy-status" role="status"></span>
+        </div>
+
+        <ul class="notes contact__links">
+          <li>
+            <a class="note" href="mailto:raymond.lei@mail.ustc.edu.cn">
+              <span class="note__name"><span lang="zh-CN">学校邮箱</span><span lang="en">School email</span></span>
+              <span class="note__meta">raymond.lei@mail.ustc.edu.cn</span>
+              <i class="ico" data-icon="arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a class="note" href="https://github.com/RaymondzyLei" rel="noopener">
+              <span class="note__name">GitHub</span>
+              <span class="note__meta">RaymondzyLei</span>
+              <i class="ico" data-icon="arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a class="note" href="/files/zhangyue-lei-resume.pdf" rel="noopener">
+              <span class="note__name"><span lang="zh-CN">简历</span><span lang="en">Resume</span></span>
+              <span class="note__meta"><span lang="zh-CN">英文 PDF</span><span lang="en">English PDF</span></span>
+              <i class="ico" data-icon="arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__row">
+        <p>© 2026 Raymond Lei</p>
+        <a class="footer__top" href="#top">
+          <i class="ico" data-icon="arrow-up" aria-hidden="true"></i>
+          <span lang="zh-CN">回到顶部</span><span lang="en">Back to top</span>
+        </a>
+      </div>
+      <p class="footer__legal">
+        <a href="https://beian.miit.gov.cn/" rel="noopener">粤ICP备2026161085号</a>
+        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=44011202004418" rel="noopener">粤公网安备44011202004418号</a>
+        <a href="https://nicholasshu.com/" rel="noopener"><span lang="zh-CN">友情链接：舒屹扬</span><span lang="en">Friend: Nick Shu</span></a>
+      </p>
+    </div>
+  </footer>
+</body>
 </html>
