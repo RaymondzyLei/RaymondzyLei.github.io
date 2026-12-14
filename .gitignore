@@ -1,0 +1,54 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Playwright MCP test artifacts
+.playwright-mcp/
+.playwright-cli/
+output/playwright/
+
+# Local agent config and runtime artifacts
+.claude/
+.video_agent/
+
+# Local Git worktrees
+.worktrees/
+
+# Superpowers scratch (brainstorm mockups, SDD ledger)
+.superpowers/
+
+# Editor / backup files
+*.bak
+*.tsxbak
+*.orig
+
+# Smoke-test screenshot artifacts
+homepage-smoke.png
+resume-page.png
+*-smoke.png
+*-page.png
+feel-check-*.png
+
+# Environment variables
+.env*
