@@ -1,145 +1,87 @@
-// Layout adapted from tzx/NNJR. License below.
-// Edit the résumé content starting at #header; the layout is shared across entries.
+#import "research-layout.typ": cv, entry, rows, certificate, github
+#show: cv.with("Zhangyue Lei", "en")
 
-#let resume(body) = {
-  set page(paper: "us-letter", margin: (x: 0.75in, y: 0.5in))
-  set text(font: "New Computer Modern", size: 11pt)
-  set par(justify: true, leading: 0.4em, spacing: 5pt)
-  set block(spacing: 0pt)
-  set list(body-indent: 9pt, spacing: 5pt)
-  show heading: set block(above: 0pt, below: 0pt)
-  show heading: set text(size: 11pt, weight: "regular")
-  show link: underline.with(offset: 1.5pt, stroke: 0.35pt + black)
-  body
-}
+= RESEARCH INTERESTS
 
-#let group-gap = 16pt
+I study how operating systems can support efficient file access and event handling for AI agents, and how to preserve classification performance when quantizing vision models. I am particularly interested in controlled experiments and reproducible evaluation.
 
-#let header(name, phone, email) = align(center, block[
-  #set par(justify: false)
-  #text(size: 22pt, name)
+= EDUCATION
 
-  Tel: #phone #h(8pt)· #h(8pt)Email: #link("mailto:" + email)[#email]
-])
+#entry([University of Science and Technology of China (USTC)], [Sep 2025 – Present · Hefei, China])[
+  B.Eng. in Computer Science, School of the Gifted Young College. Selected for the Huaxia Honors Program in Computer Science, founded by Prof. Hong An (60 students from a cohort of 2,116).
 
-#let section(title, ..entries) = {
-  v(group-gap)
-  block(width: 100%)[
-    #heading(title)
-    #v(2.75pt)
-    #block(width: 100%, height: 0.5pt, fill: black)
-    #v(5.75pt)
-    #pad(left: 1em, entries.pos().join(v(group-gap)))
-  ]
-}
+  *GPA:* 3.74/4.30 #h(12pt) *Average:* 88.04/100 #h(12pt) *Rank in major:* 27/147
 
-#let entry(title, detail, date, body, location: none) = block(width: 100%)[
-  #grid(
-    columns: (3fr, 1fr),
-    column-gutter: 5pt,
-    if location == none { title } else { [#title #parbreak() #detail] },
-    align(right, text(size: 10pt, style: "italic")[
-      #date
-      #if location != none [#parbreak() #location]
-    ]),
-  )
-  #if location == none {
-    v(5pt)
-    detail
-  }
-  #v(10pt)
-  #block(body)
+  Core courses: Fundamentals of Systems Programming (95, top 10), Linear Algebra B1 (90, top 15).
 ]
 
-#let latex = [L#h(-0.36em)#box(move(dy: -0.2em, text(size: 0.7em)[A]))#h(-0.15em)T#h(-0.1667em)#box(move(dy: 0.235em)[E])#h(-0.125em)X]
+#entry([Minor in Finance, School of Management, USTC], [2026 – Present · Hefei, China])[
+  Studying microeconomics, corporate finance, and financial econometrics, with an interest in computational methods for quantitative trading and financial technology.
+]
 
-#set document(title: [Zhangyue Lei — Curriculum Vitae], author: "Zhangyue Lei")
-#show: resume
+#entry([National University of Singapore (NUS), School of Computing], [May – Jul 2026 · Singapore])[
+  Completed the #certificate("nus-sicp")[Structure and Interpretation of Computer Programs (SICP)] summer workshop on programming paradigms, functional programming, recursion, and their mathematical foundations.
+]
 
-#header("ZHANGYUE LEI", "(86) 159 1853 0509", "raymond.zy.lei@outlook.com")
+= RESEARCH EXPERIENCE
 
-#section(
-  [EDUCATION],
-  entry(
-    [University of Science and Technology of China (USTC)],
-    [B.Eng. in Computer Science, School of the Gifted Young College \
-    Huaxia Talented Program in Computer Science (founded and led by Prof. Hong An; 60 students selected from 2116 students of the whole grade)],
-    [September 2025 to present],
-    location: [Hefei, Anhui, China],
-    [Overall GPA: 3.74/4.30, 88.04/100; Major Ranking: 27/147
+#entry([NexOS Agent-OS: Kernel Support for AI Agents], [Mar – Aug 2026])[
+  _Which agent operations benefit from direct kernel support in a RISC-V teaching OS?_
 
-    Core Courses: Fundamentals of Systems Programming (95, Top 10), Linear Algebra (_B1_) (90, Top 15)],
-  ),
-  entry(
-    [National University of Singapore (NUS), School of Computing],
-    [Summer Workshop in Structure and Interpretation of Computer Programs],
-    [May 2026 to July 2026],
-    location: [Singapore],
-    [Completed the workshop covering programming paradigms, computational thinking, functional programming, recursive problem-solving, and the mathematical foundations of computer science through the SICP curriculum.],
-  ),
+  - Designed a kernel abstraction for agents with capability-based identities, per-process context, and structured tool calls. Built an event loop for heartbeats, interprocess communication, and file events, with priority scheduling and aging.
+  - Extended AgentFS with semantic attributes, indexing, and batched metadata operations. In 10 paired AB/BA trials across 20 QEMU boots, metadata overhead fell by *74.9%* with no failed runs.
+  - Built ReproLab, a four-role workflow linking records to artifacts via SHA-256 hashes. The AgentOS indexing path ran *16.2×* as fast as the application-level alternative.
+  - Implemented a virtio-serial proxy so agents in the guest OS could call a large language model.
+]
+
+#entry([Compressing Vision Transformers for Medical Image Classification], [Apr 2026])[
+  _Can knowledge distillation recover accuracy lost to low-bit quantization in diabetic retinopathy grading?_
+
+  - Trained #box[ViT-Small] on RetinaMNIST and quantized the classifier with GPTQ and AWQ.
+  - Distilled a full-precision teacher into a 4-bit student whose *F1 score exceeded the baseline*.
+  - Ranked among the leading teams in the model compression challenge on the AI track at the national final of the 2nd CCF China Algorithm Capability Competition.
+]
+
+#pagebreak()
+
+= COURSEWORK AND SOFTWARE PROJECTS
+
+#entry([CS229 Deep Learning Assignments · #link(github + "/learn-ml")[Code]], [Mar – Jul 2026])[
+  - Trained a ten-class PyTorch model on FashionMNIST using a multilayer perceptron, cross-entropy loss, and stochastic gradient descent. Recorded test accuracy and mean loss after each epoch.
+  - Implemented a convolutional network’s forward pass in Rust with Burn, using two convolutional layers, adaptive average pooling, and dropout. Initialized the ten-class model on WGPU.
+]
+
+#entry([class-arrange: Course Scheduling at USTC], [#link(github + "/class-arrange")[Source] · #link("https://class-arrange.raymondzylei.me/")[Live demo]])[
+  - Built a Python pipeline to combine course offerings, degree requirements, and course ratings into per-semester datasets. Students can filter classes, inspect conflicts, and share schedules by URL.
+  - Enumerated section combinations in a Web Worker. Precomputed meeting intervals and updated conflict counts incrementally rather than rescanning the timetable after every change.
+  - Used a bounded max-heap to retain the best schedules. Ranked candidates by blocked times, ordinary conflicts, and preferences for campus travel, early classes, and free half-days.
+]
+
+#entry([Async Python Libraries for USTC Campus Services], [#link("https://pypi.org/project/ustc-sdk/")[ustc-sdk] · #link("https://pypi.org/project/ustc-tools/")[ustc-tools]])[
+  - Published separate PyPI packages for asynchronous clients and higher-level workflows. Isolated sessions by user and supported activity search, study room bookings, and assignment submissions.
+  - Detected activity changes using complete snapshots stored in memory or SQLite. Retained the last complete snapshot after interrupted reads to avoid reporting false cancellations.
+  - Rechecked room availability before booking and verified uncertain writes against server records to avoid duplicate submissions.
+]
+
+= AWARDS AND HONORS
+
+#rows(
+  [Summer 2026], [#certificate("csdc-2026")[National Second Prize], National College Computer System Development Capability Competition, Operating System Design (Functional Challenge).],
+  [Spring 2026], [#certificate("cacc-final")[Silver Medal (Second Prize)], 2nd CCF China Algorithm Capability Competition, National Final, First-Year Undergraduate Division.],
+  [Fall 2025], [#certificate("cacc-regional")[Second Prize], 2nd CCF China Algorithm Capability Competition, Regional Contest, First-Year Undergraduate Division.],
+  [Dec 2026], [#certificate("ustc-hackathon")[Second Place (team)], Physical AI Open Hackathon, USTC School of the Gifted Young College × Deepcybo.],
+  [2024], [#certificate("cpho-2024")[Provincial First Prize], 41st Chinese Physics Olympiad.],
+  [2024], [Third Prize, Chinese Mathematical Olympiad, Preliminary Round.],
 )
 
-#section(
-  [RESEARCH EXPERIENCE],
-  entry(
-    [1\. Topic: ViT Compression for Medical Image Classification],
-    emph[RetinaMNIST Classification via Distillation-Guided Quantization],
-    [April 2026],
-    list(
-      [Built a ViT-Small classifier for diabetic retinopathy grading on RetinaMNIST using knowledge distillation and GPTQ/AWQ low-bit quantization.],
-      [Distilled a full-precision teacher into a quantized student, recovering accuracy under 4-bit compression with F1 above the baseline.],
-      [Ranked among the leading teams in the 2nd China Algorithm Capability Competition National Final AI Track Model Lightweight Challenge.],
-    ),
-  ),
-  entry(
-    [2\. Topic: NexOS Agent-OS],
-    emph[Agent-Native Kernel Extensions for a RISC-V Teaching OS],
-    [March 2026 to August 2026],
-    list(
-      [Designed kernel Agents with capability identity, per-process Context, Tool Calls, and an event Loop for heartbeat, IPC, file events, and priority + aging.],
-      [Won Second Prize in the National College Computer System Development Capability Competition.],
-    ),
-  ),
-  entry(
-    [3\. Topic: CS229 Deep Learning Assignments],
-    emph[Dual-Framework Implementation in PyTorch (Python) and Burn (Rust)],
-    [March 2026 to July 2026],
-    list(
-      [Implemented deep learning models in PyTorch (Python) and Burn (Rust), developing practical proficiency in both languages and frameworks.],
-      [gained hands-on experience and explore the underlying principles of neural networks.],
-    ),
-  ),
+= SKILLS AND LANGUAGES
+
+#rows(
+  [*Programming*], [C/C++, Python, Rust, TypeScript],
+  [*Tools*], [PyTorch, Burn, QEMU, Git, Docker, React, SQLite, LaTeX],
+  [*Coursework*], [CS229: Machine Learning; CS231n: Convolutional Networks for Visual Recognition],
+  [*Certifications*], [Huawei Kunpeng Developer Certifications (entry level, Nov 2026):\
+    #certificate("kunpeng-hpc")[High Performance Computing] and #certificate("kunpeng-app")[Application Development]],
+  [*Languages*], [Mandarin (native), Cantonese (fluent)\
+    TOEFL iBT 97 (Reading 25, Listening 29, Speaking 23, Writing 20)],
 )
-
-#section(
-  [AWARDS AND HONORS],
-  list(
-    [Second Prize, National College Computer System Development Capability Competition (Operating System Design, Functional Challenge Track), National Level, China, Summer 2026],
-    [Second Prize, China Algorithm Capability Competition (Final Contest), 2nd Session, First-Year Undergraduate Division, National Level, China, Spring 2026],
-    [Second Prize, China Algorithm Capability Competition (Regional Contest), 2nd Session, First-Year Undergraduate Division, National Level, China, Fall 2025],
-    [First Prize, 41st Chinese Physics Olympiad, Provincial Level, China, Senior 2, 2024],
-    [Third Prize, Chinese Mathematical Olympiad (Preliminary Round), China, Senior 2, 2024],
-  ),
-)
-
-#section(
-  [TECHNICAL STRENGTHS],
-  [English Fluency: TOEFL iBT 97 (Reading 25, Listening 29, Speaking 23, Writing 20)
-
-  Other Languages: Mandarin (native), Cantonese (fluent)
-
-  Computer Skills: C/C++, Python, Rust, TypeScript, #latex
-
-  Courses: CS229, Deep Learning; CS231n, Convolutional Neural Networks for Visual Recognition],
-)
-
-/*
-NNJR — https://github.com/tzx/NNJR
-Copyright Timmy Xiao
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-*/

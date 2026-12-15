@@ -1,103 +1,86 @@
-#import "research-en.typ": resume, header, section, entry, latex
+#import "research-layout.typ": cv, entry, rows, certificate, github
+#show: cv.with("雷章越", "zh")
 
-#let name = "雷章越"
-#set document(title: name + " — 科研简历", author: name)
-#show: resume
-#let latin = (name: "New Computer Modern", covers: "latin-in-cjk")
-#set text(
-  lang: "zh",
-  region: "CN",
-  font: (latin, "Noto Serif SC"),
-  size: 10.5pt,
-)
-#show heading: set text(font: "Noto Sans SC", weight: 600, tracking: 0.06em)
-#show strong: set text(weight: 600)
-#show emph: set text(font: (latin, "KaiTi", "Noto Serif SC"))
+= 研究兴趣
 
-#header(text(weight: 650, tracking: 0.12em, name), "(86) 159 1853 0509", "raymond.zy.lei@outlook.com")
+我关注操作系统如何为智能体提供高效的文件访问与事件处理机制，以及如何在低比特量化后保持视觉模型的分类性能。研究中尤其重视对照实验的设计和结果的可复现性。
 
-#section(
-  [教育背景],
-  entry(
-    [*中国科学技术大学（USTC）*],
-    [少年班学院，计算机科学与技术专业（本科在读）\
-    华夏计算机科技英才班（由安虹教授创办并负责，从全校同年级 2,116 名学生中选拔 60 人）],
-    [2025 年 9 月至今],
-    location: [中国安徽省合肥市],
-    [综合绩点：3.74/4.30，平均分：88.04/100；专业排名：27/147
+= 教育背景
 
-    核心课程：系统程序设计基础（95 分，前 10 名）、线性代数 _B1_（90 分，前 15 名）],
-  ),
-  entry(
-    [*新加坡国立大学（NUS）计算学院*],
-    [《计算机程序的构造和解释》（SICP）暑期研习班],
-    [2026 年 5 月至 7 月],
-    location: [新加坡],
-    [完成 SICP 暑期研习课程，系统学习编程范式与计算思维，重点研习函数式编程、递归求解以及计算机科学的数学基础。],
-  ),
-)
+#entry([中国科学技术大学（USTC）｜少年班学院], [2025 年 9 月至今，合肥])[
+  计算机科学与技术专业（本科在读）。入选安虹教授创办的华夏计算机科技英才班，全校同年级 2,116 名学生中共选拔 60 人。
 
-#section(
-  [科研经历],
-  entry(
-    [*1\. 课题：面向医学图像分类的 ViT 模型压缩*],
-    emph[基于蒸馏引导量化的 RetinaMNIST 图像分类],
-    [2026 年 4 月],
-    list(
-      [针对糖尿病视网膜病变分级任务，在 RetinaMNIST 数据集上训练 #box[ViT-Small] 分类器，结合知识蒸馏与 GPTQ、AWQ 低比特量化进行模型压缩。],
-      [使用全精度教师模型指导量化学生模型训练，弥补量化造成的精度损失。在 #box[4 比特]量化下，学生模型的 F1 分数高于基线。],
-      [团队在第二届中国算法能力大赛全国决赛 AI 赛道的模型轻量化挑战中位居前列。],
-    ),
-  ),
-  entry(
-    [*2\. 课题：NexOS Agent-OS*],
-    emph[面向 RISC-V 教学操作系统的智能体原生内核扩展],
-    [2026 年 3 月至 8 月],
-    list(
-      [设计内核级智能体，支持基于能力的身份标识、进程独立上下文和工具调用。通过事件循环处理心跳、进程间通信和文件事件，结合优先级与老化机制调度任务。],
-      [项目获全国大学生计算机系统能力大赛全国二等奖。],
-    ),
-  ),
-  entry(
-    [*3\. 课题：CS229 深度学习课程作业*],
-    emph[基于 PyTorch（Python）和 Burn（Rust）的双框架实现],
-    [2026 年 3 月至 7 月],
-    list(
-      [分别使用 PyTorch（Python）和 Burn（Rust）实现深度学习模型，掌握两种语言及框架的实际用法。],
-      [通过实践探索神经网络的基本原理。],
-    ),
-  ),
-)
+  *综合绩点*　3.74/4.30　　*平均分*　88.04/100　　*专业排名*　27/147
 
-#section(
-  [奖项与荣誉],
-  list(
-    [全国大学生计算机系统能力大赛（操作系统设计赛功能挑战赛道）全国二等奖，2026 年夏],
-    [第二届中国算法能力大赛全国决赛（本科一年级组）二等奖，2026 年春],
-    [第二届中国算法能力大赛区域赛（本科一年级组）二等奖，2025 年秋],
-    [第 41 届全国中学生物理竞赛省一等奖，高二，2024 年],
-    [全国中学生数学竞赛初赛三等奖，高二，2024 年],
-  ),
+  核心课程：系统程序设计基础（95 分，前 10 名）、线性代数 B1（90 分，前 15 名）。
+]
+
+#entry([中国科学技术大学管理学院｜金融学辅修], [2026 年至今，合肥])[
+  修读微观经济学、公司金融与金融计量经济学，关注计算方法在量化交易和金融科技中的应用。
+]
+
+#entry([新加坡国立大学（NUS）计算学院｜暑期研习班], [2026 年 5 月至 7 月，新加坡])[
+  完成#certificate("nus-sicp")[《计算机程序的构造和解释》（SICP）]，研习编程范式、函数式编程、递归及其数学基础。
+]
+
+= 科研经历
+
+#entry([NexOS Agent-OS：面向智能体的操作系统内核扩展], [2026 年 3 月至 8 月])[
+  _在 RISC-V 教学操作系统中，哪些智能体操作能从内核的直接支持中获益？_
+
+  - 设计内核级智能体抽象，提供基于能力的身份标识、进程独立上下文与结构化工具调用。通过事件循环处理心跳、进程间通信与文件事件，结合优先级和老化机制调度任务。
+  - 扩展文件系统，为 AgentFS 实现语义属性、索引和批量元数据操作。在 20 次 QEMU 启动中完成 10 组 AB/BA 交叉对照实验，元数据操作开销降低 *74.9%*，未出现失败。
+  - 搭建四角色 ReproLab 实验流程，用 SHA-256 关联实验记录与产物。在索引实验中，AgentOS 路径的速度是应用层索引方案的 #box[*16.2 倍*]。
+  - 实现基于 virtio-serial 的大语言模型代理，使虚拟机内的智能体可以调用语言模型。
+]
+
+#entry([医学图像分类中的视觉 Transformer 压缩], [2026 年 4 月])[
+  _在糖尿病视网膜病变分级任务中，知识蒸馏能否弥补低比特量化带来的精度损失？_
+
+  - 在 RetinaMNIST 数据集上训练 #box[ViT-Small] 分类器，采用 GPTQ 和 AWQ 进行低比特量化。
+  - 以全精度模型为教师，指导量化学生模型训练。在 #box[4 比特]量化下，学生模型的 *F1 分数高于基线*。
+  - 团队在第二届 CCF 算法能力大赛全国决赛 AI 赛道的模型轻量化挑战中位居前列。
+]
+
+#pagebreak()
+
+= 课程项目与软件开发
+
+#entry([CS229 深度学习课程作业｜#link(github + "/learn-ml")[代码]], [2026 年 3 月至 7 月])[
+  - 用 PyTorch（Python）构建多层感知机，在 FashionMNIST 上完成十分类任务。使用交叉熵损失与随机梯度下降训练模型，逐轮记录测试集准确率和平均损失。
+  - 用 Rust 和 Burn 实现卷积网络的前向计算，结合两层卷积、自适应平均池化与 Dropout，在 WGPU 后端初始化十分类模型。
+]
+
+#entry([class-arrange｜中国科大排课工具], [#link(github + "/class-arrange")[源码] · #link("https://class-arrange.raymondzylei.me/")[在线演示]])[
+  - 用 Python 整理课程、培养方案和评课数据，按学期生成静态数据集。学生可在浏览器内筛选课程、查看时间冲突，并用链接分享排课方案。
+  - 在 Web Worker 中枚举可选教学班组合。预计算上课时间区间，增量维护冲突数，避免每次更换教学班时重新检查整张课表。
+  - 用容量受限的最大堆保留排名靠前的方案，排序时区分不可用时段和普通冲突，并考虑跨校区通勤、早课与空闲半天等偏好。
+]
+
+#entry([中国科大校园服务｜异步 Python SDK 与业务库], [#link("https://pypi.org/project/ustc-sdk/")[ustc-sdk] · #link("https://pypi.org/project/ustc-tools/")[ustc-tools]])[
+  - 将各校园系统的异步客户端与上层业务流程拆分为两个 PyPI 包。为每位用户维护独立会话，提供活动查询、学习空间预约和教学平台作业提交等功能。
+  - 基于完整快照检测活动变化，支持内存和 SQLite 两种存储方式。读取中断时保留上次完整结果，避免将缺失数据误判为活动取消。
+  - 为预约增加提交前复核，对结果不明的写入先查询服务端记录，避免重复提交。
+]
+
+= 奖项与荣誉
+
+#rows(
+  [2026 年夏], [#certificate("csdc-2026")[全国二等奖]，全国大学生计算机系统能力大赛操作系统设计赛（功能挑战赛道）],
+  [2026 年春], [#certificate("cacc-final")[银奖（二等奖）]，第二届 CCF 算法能力大赛全国决赛（本科一年级组）],
+  [2025 年秋], [#certificate("cacc-regional")[二等奖]，第二届 CCF 算法能力大赛区域赛（本科一年级组）],
+  [2026 年 12 月], [#certificate("ustc-hackathon")[团队第二名]，中国科大少年班学院 × 深度机智物理智能开放黑客松],
+  [2024 年], [#certificate("cpho-2024")[省一等奖]，第 41 届全国中学生物理竞赛],
+  [2024 年], [三等奖，全国中学生数学竞赛初赛],
 )
 
-#section(
-  [专业技能],
-  [英语水平：TOEFL iBT 97 分（阅读 25、听力 29、口语 23、写作 20）
+= 技能与语言
 
-  其他语言：普通话（母语）、粤语（流利）
-
-  计算机技能：C/C++、Python、Rust、TypeScript、#latex
-
-  相关课程：CS229（深度学习）、CS231n（面向视觉识别的卷积神经网络）],
+#rows(
+  [*编程语言*], [C/C++、Python、Rust、TypeScript],
+  [*框架与工具*], [PyTorch、Burn、QEMU、Git、Docker、React、SQLite、LaTeX],
+  [*相关课程*], [CS229（机器学习）、CS231n（面向视觉识别的卷积神经网络）],
+  [*开发者认证*], [华为鲲鹏#certificate("kunpeng-hpc")[高性能计算开发者]、#certificate("kunpeng-app")[应用开发者]（均为入门级，2026 年 11 月）],
+  [*语言能力*], [普通话（母语）、粤语（流利）\
+    TOEFL iBT 97 分（阅读 25、听力 29、口语 23、写作 20）],
 )
-
-/*
-NNJR — https://github.com/tzx/NNJR
-Copyright Timmy Xiao
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-*/

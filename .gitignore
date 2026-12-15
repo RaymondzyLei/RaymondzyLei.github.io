@@ -13,7 +13,7 @@ dist-ssr
 *.local
 
 # Local Typst exports; published PDFs live in public/files/.
-/resume/*.pdf
+/resume/**/*.pdf
 
 # Editor directories and files
 .vscode/*
