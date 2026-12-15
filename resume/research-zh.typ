@@ -3,18 +3,23 @@
 #let name = "雷章越"
 #set document(title: name + " — 科研简历", author: name)
 #show: resume
+#let latin = (name: "New Computer Modern", covers: "latin-in-cjk")
 #set text(
   lang: "zh",
   region: "CN",
-  font: ((name: "New Computer Modern", covers: "latin-in-cjk"), "Noto Serif SC"),
+  font: (latin, "Noto Serif SC"),
+  size: 10.5pt,
 )
+#show heading: set text(font: "Noto Sans SC", weight: 600, tracking: 0.06em)
+#show strong: set text(weight: 600)
+#show emph: set text(font: (latin, "KaiTi", "Noto Serif SC"))
 
-#header(name, "(86) 159 1853 0509", "raymond.zy.lei@outlook.com")
+#header(text(weight: 650, tracking: 0.12em, name), "(86) 159 1853 0509", "raymond.zy.lei@outlook.com")
 
 #section(
   [教育背景],
   entry(
-    [中国科学技术大学（USTC）],
+    [*中国科学技术大学（USTC）*],
     [少年班学院，计算机科学与技术专业（本科在读）\
     华夏计算机科技英才班（由安虹教授创办并负责，从全校同年级 2,116 名学生中选拔 60 人）\
     2026 年起在管理学院辅修金融学],
@@ -25,7 +30,7 @@
     核心课程：系统程序设计基础（95 分，前 10 名）、线性代数 _B1_（90 分，前 15 名）],
   ),
   entry(
-    [新加坡国立大学（NUS）计算学院],
+    [*新加坡国立大学（NUS）计算学院*],
     [《计算机程序的构造和解释》（SICP）暑期研习班],
     [2026 年 5 月至 7 月],
     location: [新加坡],
@@ -36,7 +41,7 @@
 #section(
   [科研经历],
   entry(
-    [1\. 课题：面向医学图像分类的 ViT 模型压缩],
+    [*1\. 课题：面向医学图像分类的 ViT 模型压缩*],
     emph[基于蒸馏引导量化的 RetinaMNIST 图像分类],
     [2026 年 4 月],
     list(
@@ -46,7 +51,7 @@
     ),
   ),
   entry(
-    [2\. 课题：NexOS Agent-OS],
+    [*2\. 课题：NexOS Agent-OS*],
     emph[面向 RISC-V 教学操作系统的智能体原生内核扩展],
     [2026 年 3 月至 8 月],
     list(
@@ -56,7 +61,7 @@
     ),
   ),
   entry(
-    [3\. 课题：CS229 深度学习课程作业],
+    [*3\. 课题：CS229 深度学习课程作业*],
     emph[基于 PyTorch（Python）和 Burn（Rust）的双框架实现],
     [2026 年 3 月至 7 月],
     list(
