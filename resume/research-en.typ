@@ -57,10 +57,8 @@ I study how operating systems can support efficient file access and event handli
   - Used a bounded max-heap to retain the best schedules. Ranked candidates by blocked times, ordinary conflicts, and preferences for campus travel, early classes, and free half-days.
 ]
 
-#entry([Async Python Libraries for USTC Campus Services], [#link("https://pypi.org/project/ustc-sdk/")[ustc-sdk] · #link("https://pypi.org/project/ustc-tools/")[ustc-tools]])[
-  - Published separate PyPI packages for asynchronous clients and higher-level workflows. Isolated sessions by user and supported activity search, study room bookings, and assignment submissions.
-  - Detected activity changes using complete snapshots stored in memory or SQLite. Retained the last complete snapshot after interrupted reads to avoid reporting false cancellations.
-  - Rechecked room availability before booking and verified uncertain writes against server records to avoid duplicate submissions.
+#entry([Async Python SDK for USTC Campus Services], [#link("https://pypi.org/project/ustc-sdk/")[ustc-sdk]])[
+  - Built asynchronous Python clients for USTC campus systems, isolating sessions by user. Published the SDK on PyPI.
 ]
 
 = AWARDS AND HONORS
@@ -80,7 +78,7 @@ I study how operating systems can support efficient file access and event handli
   [*Programming*], [C/C++, Python, Rust, TypeScript],
   [*Tools*], [PyTorch, Burn, QEMU, Git, Docker, React, SQLite, LaTeX],
   [*Coursework*], [CS229: Machine Learning; CS231n: Convolutional Networks for Visual Recognition],
-  [*Certifications*], [Huawei Kunpeng Developer Certifications (entry level, Nov 2026):\
+  [*Certifications*], [Huawei Kunpeng Developer Certifications:\
     #certificate("kunpeng-hpc")[High Performance Computing] and #certificate("kunpeng-app")[Application Development]],
   [*Languages*], [Mandarin (native), Cantonese (fluent)\
     TOEFL iBT 97 (Reading 25, Listening 29, Speaking 23, Writing 20)],

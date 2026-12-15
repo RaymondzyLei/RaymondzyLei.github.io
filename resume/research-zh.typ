@@ -57,10 +57,8 @@
   - 用容量受限的最大堆保留排名靠前的方案，排序时区分不可用时段和普通冲突，并考虑跨校区通勤、早课与空闲半天等偏好。
 ]
 
-#entry([中国科大校园服务｜异步 Python SDK 与业务库], [#link("https://pypi.org/project/ustc-sdk/")[ustc-sdk] · #link("https://pypi.org/project/ustc-tools/")[ustc-tools]])[
-  - 将各校园系统的异步客户端与上层业务流程拆分为两个 PyPI 包。为每位用户维护独立会话，提供活动查询、学习空间预约和教学平台作业提交等功能。
-  - 基于完整快照检测活动变化，支持内存和 SQLite 两种存储方式。读取中断时保留上次完整结果，避免将缺失数据误判为活动取消。
-  - 为预约增加提交前复核，对结果不明的写入先查询服务端记录，避免重复提交。
+#entry([中国科大校园服务｜异步 Python SDK], [#link("https://pypi.org/project/ustc-sdk/")[ustc-sdk]])[
+  - 为不同校园系统实现异步 Python 客户端，按用户隔离会话。通过 PyPI 发布 SDK。
 ]
 
 = 奖项与荣誉
@@ -80,7 +78,7 @@
   [*编程语言*], [C/C++、Python、Rust、TypeScript],
   [*框架与工具*], [PyTorch、Burn、QEMU、Git、Docker、React、SQLite、LaTeX],
   [*相关课程*], [CS229（机器学习）、CS231n（面向视觉识别的卷积神经网络）],
-  [*开发者认证*], [华为鲲鹏#certificate("kunpeng-hpc")[高性能计算开发者]、#certificate("kunpeng-app")[应用开发者]（均为入门级，2026 年 11 月）],
+  [*开发者认证*], [华为鲲鹏#certificate("kunpeng-hpc")[高性能计算开发者]、#certificate("kunpeng-app")[应用开发者]],
   [*语言能力*], [普通话（母语）、粤语（流利）\
     TOEFL iBT 97 分（阅读 25、听力 29、口语 23、写作 20）],
 )
