@@ -2,8 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="refresh" content="0; url=/files/zhangyue-lei-resume.pdf" />
   <title>Raymond Lei | Resume</title>
 </head>
-<body><a href="/files/zhangyue-lei-resume.pdf">View resume (PDF)</a></body>
+<body>
+  <a lang="zh-CN" href="/files/zhangyue-lei-resume-zh.pdf">中文简历（PDF）</a>
+  <a lang="en" href="/files/zhangyue-lei-resume.pdf">English resume (PDF)</a>
+  <script>
+    let lang = new URLSearchParams(location.search).get("lang");
+    if (lang !== "zh" && lang !== "en") {
+      try { lang = localStorage.getItem("lang"); } catch {}
+      if (lang !== "zh" && lang !== "en") {
+        lang = navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
+      }
+    }
+    location.replace(document.querySelector(`a:lang(${lang})`).href);
+  </script>
+</body>
 </html>
