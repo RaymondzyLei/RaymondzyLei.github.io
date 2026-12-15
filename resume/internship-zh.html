@@ -46,6 +46,7 @@
       border-bottom: 1px solid var(--blue);
     }
     section + section, .identity + section { margin-top: 28px; }
+    #statement { padding-bottom: 2.4em; }
     article + article { margin-top: 20px; }
     article header, footer, .controls { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; }
     h3 { font: 600 16px/24px var(--sans); color: #101b26; }
@@ -101,11 +102,11 @@
       dl { gap: 4px; grid-template-columns: 1fr; }
       dt:not(:first-child) { margin-top: 8px; }
     }
-    @page { size: A4; margin: 15mm 17mm; }
+    @page { size: A4; margin: 13mm 15mm; }
     @media print {
-      :root { background: white; font-size: 10.5pt; line-height: 1.52; }
+      :root { background: white; font-size: 10pt; line-height: 1.55; }
       main { margin: 0; max-width: none; }
-      .sheet { box-shadow: none; padding: 0; min-height: 265mm; display: flex; flex-direction: column; }
+      .sheet { box-shadow: none; padding: 0; min-height: 269mm; display: flex; flex-direction: column; }
       .sheet + .sheet { margin: 0; break-before: page; }
       h1 { font-size: 23pt; line-height: 1.2; }
       h2 { font-size: 12pt; line-height: 1.4; margin-bottom: 8pt; }
@@ -115,6 +116,11 @@
       section + section, .identity + section { margin-top: 16pt; }
       article + article { margin-top: 12pt; }
       p, ul, li + li { margin-top: 5pt; }
+      #page-1 { line-height: 1.35; }
+      #page-1 section { margin-top: 10pt; }
+      #page-1 h2 { margin-bottom: 6pt; }
+      #page-1 article + article { margin-top: 8pt; }
+      #page-1 p, #page-1 ul, #page-1 li + li { margin-top: 3.5pt; }
       .awards, dl { gap: 6pt 12pt; }
       footer { margin-top: auto; padding-top: 8pt; }
       #review, dialog, dialog::backdrop { display: none; }
@@ -133,21 +139,25 @@
           <a href="https://github.com/RaymondzyLei">GitHub：RaymondzyLei</a>
         </div>
       </header>
+      <section id="statement">
+        <h2>个人陈述</h2>
+      </section>
       <section id="education">
         <h2>教育背景</h2>
         <article id="ustc">
           <header><h3>中国科学技术大学　少年班学院</h3><span class="meta">2025.09 至今</span></header>
-          <p>计算机科学与技术专业，本科二年级。入选华夏计算机科技英才班（同年级 2,116 人中选拔 60 人）。</p>
+          <p>计算机科学与技术专业，本科二年级，攻读工学学士学位。就读于安虹教授创办的华夏计算机科技英才班，全校同年级 2,116 人中有 60 人入选。</p>
           <p class="results"><strong>绩点 3.74/4.30</strong><strong>专业排名 27/147</strong><span>平均分 88.04/100</span></p>
-          <p>核心课程：系统程序设计基础（95 分，前 10 名）、线性代数 B1（90 分，前 15 名）。</p>
+          <p><strong>核心课程：</strong>系统程序设计基础 95 分，课程排名前 10；线性代数 B1 90 分，课程排名前 15。</p>
+          <p><strong>自主学习：</strong>研习 CS229 机器学习与 CS231n 计算机视觉课程，用 Python 和 Rust 实现图像分类模型。</p>
         </article>
         <article id="finance">
           <header><h3>中国科学技术大学　管理学院金融学辅修</h3><span class="meta">2026 年至今</span></header>
-          <p>修读微观经济学、公司金融和金融计量经济学，关注计算方法在量化交易中的应用。</p>
+          <p>修读微观经济学、公司金融和金融计量经济学，学习企业投融资决策与风险收益分析，探索如何将统计建模与计算机技术用于量化交易和金融数据分析。</p>
         </article>
         <article id="nus">
-          <header><h3>新加坡国立大学　计算学院暑期研习班</h3><span class="meta">2026.05 – 2026.07</span></header>
-          <p>完成<a href="https://www.raymondzylei.me/files/nus-sicp-certificate.pdf">《计算机程序的构造和解释》（SICP）</a>课程，学习函数式编程、递归求解与程序抽象。</p>
+          <header><h3>新加坡国立大学　计算学院暑期研习班</h3><span class="meta">2026.05.09 – 2026.07.30</span></header>
+          <p>完成<a href="https://www.raymondzylei.me/files/nus-sicp-certificate.pdf">《计算机程序的构造和解释》（SICP）</a>课程。围绕函数式编程与程序抽象，学习如何用递归分解问题、用高阶函数抽取通用的计算过程。</p>
         </article>
       </section>
       <section id="engineering">
@@ -180,9 +190,12 @@
         <h2>算法与工程实践</h2>
         <article id="vit">
           <header><h3>医学图像分类模型压缩｜CCF 算法能力大赛全国决赛</h3><span class="meta">2026.04</span></header>
+          <p>参加第二届 CCF 算法能力大赛全国决赛 AI 赛道的模型轻量化挑战，目标是在降低视觉 Transformer 权重位宽的同时，保留模型区分不同病变程度的能力。</p>
           <ul>
-            <li>面向糖尿病视网膜病变分级，在 RetinaMNIST 数据集上训练 ViT-Small 分类器，采用 GPTQ 和 AWQ 进行低比特量化。</li>
-            <li>以全精度模型为教师，指导量化学生模型训练，弥补压缩带来的精度损失。在 <strong>4 比特</strong>量化下，学生模型的 <strong>F1 分数高于基线</strong>。</li>
+            <li id="vit-task"><strong>分级任务：</strong>在 RetinaMNIST 数据集上训练 ViT-Small 分类器，根据眼底照片将糖尿病视网膜病变的严重程度划分为五个等级。</li>
+            <li id="vit-quantization"><strong>权重量化：</strong>分别采用 GPTQ 和 AWQ 压缩模型权重。GPTQ 在逐层量化时补偿舍入误差，AWQ 根据输入激活调整通道缩放，减少量化对关键权重的影响。</li>
+            <li id="vit-distillation"><strong>知识蒸馏：</strong>保留全精度模型作为教师，将其学到的分级信息迁移到量化后的学生模型，弥补降低权重精度带来的分类性能损失。</li>
+            <li id="vit-evaluation"><strong>实验结果：</strong>以 F1 分数评估分级效果。经过蒸馏，<strong>4 比特学生模型的 F1 分数高于基线</strong>，团队在该项挑战中位居参赛队伍前列。</li>
           </ul>
         </article>
         <article id="cs229">
@@ -192,21 +205,13 @@
             <li><a href="https://github.com/RaymondzyLei/learn-ml/blob/HEAD/src/model.rs">Rust 与 Burn 模型实现</a>：实现双层卷积网络的前向计算，用自适应平均池化将特征图统一到 8 × 8，再经全连接层输出十类得分。在 WGPU 后端完成模型初始化。</li>
           </ul>
         </article>
-        <article id="homepage">
-          <header><h3>双语个人主页｜静态站点开发与部署</h3><span class="meta"><a href="https://github.com/RaymondzyLei/RaymondzyLei.github.io">项目源码</a><a href="https://www.raymondzylei.me/">访问网站</a></span></header>
-          <ul>
-            <li>用 TypeScript 和 Vite 构建响应式单页网站。根据浏览器语言或已保存的偏好显示中英文内容，切换语言时同步更新简历入口，保留原有简历和项目短链接。</li>
-            <li>项目和证书预览支持鼠标悬停和键盘聚焦。用 Canvas 绘制交互背景，指针效果稳定后停止请求动画帧；触屏或系统开启减弱动效时仅显示静态点阵。</li>
-            <li>将 GitHub Actions 的构建和部署分为两个任务，先运行类型检查并打包站点，再由部署任务读取构建产物。只有主分支可以更新 GitHub Pages 正式站点。</li>
-          </ul>
-        </article>
       </section>
       <section id="awards">
         <h2>竞赛获奖</h2>
         <ul class="awards">
-          <li><span>全国大学生计算机系统能力大赛操作系统设计赛（功能挑战赛道）</span><a href="https://www.raymondzylei.me/files/csdc-2026-certificate.pdf">全国二等奖</a><time>2026 年</time></li>
-          <li><span>第二届 CCF 算法能力大赛全国决赛（本科一年级组）</span><a href="https://www.raymondzylei.me/files/cacc-final-certificate.pdf">银奖（二等奖）</a><time>2026 年</time></li>
-          <li><span>第二届 CCF 算法能力大赛区域赛（本科一年级组）</span><a href="https://www.raymondzylei.me/files/cacc-regional-certificate.pdf">二等奖</a><time>2025 年</time></li>
+          <li><span>全国大学生计算机系统能力大赛操作系统设计赛 · 功能挑战赛道</span><a href="https://www.raymondzylei.me/files/csdc-2026-certificate.pdf">全国二等奖</a><time>2026 年</time></li>
+          <li><span>第二届 CCF 算法能力大赛全国决赛 · 本科一年级组</span><a href="https://www.raymondzylei.me/files/cacc-final-certificate.pdf">银奖 / 二等奖</a><time>2026 年</time></li>
+          <li><span>第二届 CCF 算法能力大赛区域赛 · 本科一年级组</span><a href="https://www.raymondzylei.me/files/cacc-regional-certificate.pdf">二等奖</a><time>2025 年</time></li>
           <li><span>中国科大少年班学院 × 深度机智物理智能开放黑客松</span><a href="https://www.raymondzylei.me/files/ustc-hackathon-certificate.pdf">团队第二名</a><time>2026 年</time></li>
           <li><span>第 41 届全国中学生物理竞赛</span><a href="https://www.raymondzylei.me/files/cpho-2024-certificate.pdf">省一等奖</a><time>2024 年</time></li>
           <li><span>全国中学生数学竞赛初赛</span><span>三等奖</span><time>2024 年</time></li>

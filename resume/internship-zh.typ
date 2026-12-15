@@ -14,18 +14,18 @@
   ],
 )
 #set text(lang: "zh", region: "CN", font: (latin, "Noto Serif SC"), size: 11pt)
-#set par(leading: 0.8em, spacing: 9pt)
-#set list(body-indent: 10pt, spacing: 9pt)
+#set par(leading: 0.7em, spacing: 7pt)
+#set list(body-indent: 10pt, spacing: 7pt)
 #show strong: set text(weight: 650)
 #show link: set text(fill: accent)
 #show link: underline.with(offset: 1.7pt, stroke: 0.35pt)
 #show heading: set text(font: sans, size: 12pt, weight: 600, fill: accent, tracking: 0.06em)
 #show heading: set block(
-  width: 100%, above: 20pt, below: 12pt,
+  width: 100%, above: 16pt, below: 10pt,
   inset: (bottom: 4pt), stroke: (bottom: 0.55pt + accent),
 )
 
-#let entry(title, detail, body) = block(above: 16pt, breakable: false)[
+#let entry(title, detail, body) = block(above: 13pt, breakable: false)[
   #grid(
     columns: (1fr, auto), column-gutter: 10pt, align: bottom,
     text(font: sans, weight: 600, size: 11.5pt, title),
@@ -43,22 +43,28 @@
   ]
 ]
 
+= 个人陈述
+
+#v(2.4em)
+
 = 教育背景
 
 #entry([中国科学技术大学　少年班学院], [2025.09 至今])[
-  计算机科学与技术专业，本科二年级。入选华夏计算机科技英才班（同年级 2,116 人中选拔 60 人）。
+  计算机科学与技术专业，本科二年级，攻读工学学士学位。就读于安虹教授创办的华夏计算机科技英才班，全校同年级 2,116 人中有 60 人入选。
 
   *绩点 3.74/4.30*　　*专业排名 27/147*　　平均分 88.04/100
 
-  核心课程：系统程序设计基础（95 分，前 10 名）、线性代数 B1（90 分，前 15 名）。
+  *核心课程：*系统程序设计基础 95 分，课程排名前 10；线性代数 B1 90 分，课程排名前 15。
+
+  *自主学习：*研习 CS229 机器学习与 CS231n 计算机视觉课程，用 Python 和 Rust 实现图像分类模型。
 ]
 
 #entry([中国科学技术大学　管理学院金融学辅修], [2026 年至今])[
-  修读微观经济学、公司金融和金融计量经济学，关注计算方法在量化交易中的应用。
+  修读微观经济学、公司金融和金融计量经济学，学习企业投融资决策与风险收益分析，探索如何将统计建模与计算机技术用于量化交易和金融数据分析。
 ]
 
-#entry([新加坡国立大学　计算学院暑期研习班], [2026.05 – 2026.07])[
-  完成#certificate("nus-sicp")[《计算机程序的构造和解释》（SICP）]课程，学习函数式编程、递归求解与程序抽象。
+#entry([新加坡国立大学　计算学院暑期研习班], [2026.05.09 – 2026.07.30])[
+  完成#certificate("nus-sicp")[《计算机程序的构造和解释》（SICP）]课程。围绕函数式编程与程序抽象，学习如何用递归分解问题、用高阶函数抽取通用的计算过程。
 ]
 
 = 系统与软件项目
@@ -86,8 +92,12 @@
 = 算法与工程实践
 
 #entry([医学图像分类模型压缩｜CCF 算法能力大赛全国决赛], [2026.04])[
-  - 面向糖尿病视网膜病变分级，在 RetinaMNIST 数据集上训练 #box[ViT-Small] 分类器，采用 GPTQ 和 AWQ 进行低比特量化。
-  - 以全精度模型为教师，指导量化学生模型训练，弥补压缩带来的精度损失。在 #box[*4 比特*]量化下，学生模型的 #box[*F1 分数高于基线*]。
+  参加第二届 CCF 算法能力大赛全国决赛 AI 赛道的模型轻量化挑战，目标是在降低视觉 Transformer 权重位宽的同时，保留模型区分不同病变程度的能力。
+
+  - *分级任务：*在 RetinaMNIST 数据集上训练 #box[ViT-Small] 分类器，根据眼底照片将糖尿病视网膜病变的严重程度划分为五个等级。
+  - *权重量化：*分别采用 GPTQ 和 AWQ 压缩模型权重。GPTQ 在逐层量化时补偿舍入误差，AWQ 根据输入激活调整通道缩放，减少量化对关键权重的影响。
+  - *知识蒸馏：*保留全精度模型作为教师，将其学到的分级信息迁移到量化后的学生模型，弥补降低权重精度带来的分类性能损失。
+  - *实验结果：*以 F1 分数评估分级效果。经过蒸馏，*4 比特学生模型的 F1 分数高于基线*，团队在该项挑战中位居参赛队伍前列。
 ]
 
 #entry([CS229 深度学习课程实践｜Python 与 Rust], [2026.03 – 2026.07])[
@@ -95,20 +105,14 @@
   - #link(github + "/learn-ml/blob/HEAD/src/model.rs")[Rust 与 Burn 模型实现]：实现双层卷积网络的前向计算，用自适应平均池化将特征图统一到 8 × 8，再经全连接层输出十类得分。在 WGPU 后端完成模型初始化。
 ]
 
-#entry([双语个人主页｜静态站点开发与部署], [#link(github + "/RaymondzyLei.github.io")[项目源码]　#link(site + "/")[访问网站]])[
-  - 用 TypeScript 和 Vite 构建响应式单页网站。根据浏览器语言或已保存的偏好显示中英文内容，切换语言时同步更新简历入口，保留原有简历和项目短链接。
-  - 项目和证书预览支持鼠标悬停和键盘聚焦。用 Canvas 绘制交互背景，指针效果稳定后停止请求动画帧；触屏或系统开启减弱动效时仅显示静态点阵。
-  - 将 GitHub Actions 的构建和部署分为两个任务，先运行类型检查并打包站点，再由部署任务读取构建产物。只有主分支可以更新 GitHub Pages 正式站点。
-]
-
 = 竞赛获奖
 
 #grid(
   columns: (1fr, auto, auto), column-gutter: 13pt, row-gutter: 10pt,
   align: (left, left, right),
-  [全国大学生计算机系统能力大赛操作系统设计赛（功能挑战赛道）], [#certificate("csdc-2026")[全国二等奖]], [2026 年],
-  [第二届 CCF 算法能力大赛全国决赛（本科一年级组）], [#certificate("cacc-final")[银奖（二等奖）]], [2026 年],
-  [第二届 CCF 算法能力大赛区域赛（本科一年级组）], [#certificate("cacc-regional")[二等奖]], [2025 年],
+  [全国大学生计算机系统能力大赛操作系统设计赛 · 功能挑战赛道], [#certificate("csdc-2026")[全国二等奖]], [2026 年],
+  [第二届 CCF 算法能力大赛全国决赛 · 本科一年级组], [#certificate("cacc-final")[银奖 / 二等奖]], [2026 年],
+  [第二届 CCF 算法能力大赛区域赛 · 本科一年级组], [#certificate("cacc-regional")[二等奖]], [2025 年],
   [中国科大少年班学院 × 深度机智物理智能开放黑客松], [#certificate("ustc-hackathon")[团队第二名]], [2026 年],
   [第 41 届全国中学生物理竞赛], [#certificate("cpho-2024")[省一等奖]], [2024 年],
   [全国中学生数学竞赛初赛], [三等奖], [2024 年],
