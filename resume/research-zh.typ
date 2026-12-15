@@ -57,10 +57,6 @@
   - 用容量受限的最大堆保留排名靠前的方案，排序时区分不可用时段和普通冲突，并考虑跨校区通勤、早课与空闲半天等偏好。
 ]
 
-#entry([中国科大校园服务｜异步 Python SDK], [#link("https://pypi.org/project/ustc-sdk/")[ustc-sdk]])[
-  - 为不同校园系统实现异步 Python 客户端，按用户隔离会话。通过 PyPI 发布 SDK。
-]
-
 = 奖项与荣誉
 
 #rows(

@@ -57,10 +57,6 @@ I study how operating systems can support efficient file access and event handli
   - Used a bounded max-heap to retain the best schedules. Ranked candidates by blocked times, ordinary conflicts, and preferences for campus travel, early classes, and free half-days.
 ]
 
-#entry([Async Python SDK for USTC Campus Services], [#link("https://pypi.org/project/ustc-sdk/")[ustc-sdk]])[
-  - Built asynchronous Python clients for USTC campus systems, isolating sessions by user. Published the SDK on PyPI.
-]
-
 = AWARDS AND HONORS
 
 #rows(
