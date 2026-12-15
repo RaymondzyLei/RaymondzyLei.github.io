@@ -45,7 +45,7 @@
 
 = 个人陈述
 
-#v(2.4em)
+#v(7em)
 
 = 教育背景
 
@@ -55,8 +55,6 @@
   *绩点 3.74/4.30*　　*专业排名 27/147*　　平均分 88.04/100
 
   *核心课程：*系统程序设计基础 95 分，课程排名前 10；线性代数 B1 90 分，课程排名前 15。
-
-  *自主学习：*研习 CS229 机器学习与 CS231n 计算机视觉课程，用 Python 和 Rust 实现图像分类模型。
 ]
 
 #entry([中国科学技术大学　管理学院金融学辅修], [2026 年至今])[
@@ -79,12 +77,10 @@
 ]
 
 #entry([class-arrange｜中国科大排课工具], [#link(github + "/class-arrange")[项目源码]　#link("https://class-arrange.raymondzylei.me/")[在线体验]])[
-  当一门课有多个可选教学班时，在浏览器中搜索并比较课表，支持按跨校区通勤、早课和空闲半天等偏好推荐方案。
+  用 Python 整合课程与评课数据，以 React 和 TypeScript 实现课表搜索、冲突检测和方案分享。
 
-  - *数据处理：*用 Python 整合开课、培养方案与评课数据，按学期生成静态文件。将同课程、同时间的教学班合并为一个排课选项，仍按课堂号分别匹配教师评分。
-  - *组合搜索：*在 Web Worker 中枚举方案，预计算上课时间区间，切换教学班时增量更新冲突数。用容量受限的最大堆保留排名靠前的方案，避免存储并排序全部组合。
-  - *正确性验证：*用 40 组固定随机种子和 8 种偏好组合构造 #link(github + "/class-arrange/blob/HEAD/src/utils/arrangementEngine.test.ts")[320 组对照用例]，逐项核对结果与排序。在 8 门课各有 4 个选项的测试中，遍历 *65,536 种组合*，同时保留的候选方案最多为 *100 个*。
-  - *前端实现：*用 React 和 TypeScript 构建课表，以动态行高的虚拟列表展示课程。分享链接只包含课表快照；导入时跳过已停开的课堂并提示用户，不覆盖对方的个人偏好。
+  - *组合搜索：*在 Web Worker 中枚举课表，增量更新冲突数，用固定容量的最大堆保留最优方案。
+  - *算法验证：*用 #link(github + "/class-arrange/blob/HEAD/src/utils/arrangementEngine.test.ts")[320 组对照用例]核对结果与排序。测试遍历 *65,536 种组合*时，最多同时保留 #box[*100 个候选方案*]。
 ]
 
 #pagebreak()
@@ -123,9 +119,9 @@
 #grid(
   columns: (auto, 1fr), column-gutter: 14pt, row-gutter: 10pt,
   [*编程语言*], [C/C++、Python、Rust、TypeScript],
-  [*系统与工具*], [RISC-V、QEMU、Git、Docker、GitHub Actions],
-  [*开发与测试*], [React、Vite、FastAPI、Redis、Vitest、pytest],
+  [*系统与开发*], [RISC-V、QEMU、Git、Docker、GitHub Actions、React、Vite、FastAPI、Redis、Vitest、pytest],
+  [*AGENT 开发*], [oh-my-pi、mattpocock/skills、Codex、Claude Code、Antigravity、Cursor、TRAE、Qoder、WorkBuddy、OpenCode],
   [*机器学习*], [PyTorch、Burn；相关课程：CS229（机器学习）、CS231n（计算机视觉）],
   [*开发者认证*], [华为鲲鹏#certificate("kunpeng-hpc")[高性能计算开发者]、#certificate("kunpeng-app")[应用开发者]],
-  [*语言能力*], [普通话（母语）、粤语（流利）；托福 97 分（阅读 25、听力 29、口语 23、写作 20）],
+  [*语言能力*], [普通话（母语）、粤语（流利）、英语（流畅，托福 97 分）],
 )
