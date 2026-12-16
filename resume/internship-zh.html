@@ -64,6 +64,7 @@
     .awards li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; margin: 0; }
     .awards time { color: var(--muted); }
     dl { grid-template-columns: auto 1fr; }
+    #certificates a { white-space: nowrap; }
     footer { margin-top: 40px; font-size: 12px; }
     button, dialog { font: 14px/20px var(--sans); }
     button {
@@ -122,6 +123,11 @@
       #page-1 article + article { margin-top: 8pt; }
       #page-1 p, #page-1 ul, #page-1 li + li { margin-top: 3.5pt; }
       .awards, dl { gap: 6pt 12pt; }
+      #page-2 { font-size: 9.75pt; line-height: 1.35; }
+      #page-2 section + section { margin-top: 10pt; }
+      #page-2 article + article { margin-top: 8pt; }
+      #page-2 h2 { margin-bottom: 6pt; }
+      #page-2 dl, #page-2 .awards { row-gap: 4pt; }
       footer { margin-top: auto; padding-top: 8pt; }
       #review, dialog, dialog::backdrop { display: none; }
     }
@@ -221,8 +227,17 @@
           <dt>系统与开发</dt><dd>RISC-V、QEMU、Git、Docker、GitHub&nbsp;Actions、React、Vite、FastAPI、Redis、Vitest、pytest</dd>
           <dt>AGENT 开发</dt><dd>oh-my-pi、mattpocock/skills、Codex、Claude&nbsp;Code、Antigravity、Cursor、TRAE、Qoder、WorkBuddy、OpenCode</dd>
           <dt>机器学习</dt><dd>PyTorch、Burn；相关课程：CS229（机器学习）、CS231n（计算机视觉）</dd>
-          <dt>开发者认证</dt><dd>华为鲲鹏<a href="https://www.raymondzylei.me/files/kunpeng-hpc-certificate.pdf">高性能计算开发者</a>、<a href="https://www.raymondzylei.me/files/kunpeng-app-certificate.pdf">应用开发者</a></dd>
           <dt>语言能力</dt><dd>普通话（母语）、粤语（流利）、<span style="white-space: nowrap">英语（流畅，托福 97 分）</span></dd>
+        </dl>
+      </section>
+      <section id="certificates">
+        <h2>认证与课程证书</h2>
+        <dl>
+          <dt>华为鲲鹏</dt><dd><a href="https://www.raymondzylei.me/files/kunpeng-hpc-certificate.pdf">高性能计算开发者</a>、<a href="https://www.raymondzylei.me/files/kunpeng-app-certificate.pdf">应用开发者</a></dd>
+          <dt>阿里云</dt><dd><a href="https://www.raymondzylei.me/files/certificates/aliyun-bailian.png">百炼智能体应用</a>、<a href="https://www.raymondzylei.me/files/certificates/aliyun-rag.png">RAG 应用构建及优化</a>、<a href="https://www.raymondzylei.me/files/certificates/aliyun-spring-ai.png">Spring AI 入门</a>、<a href="https://www.raymondzylei.me/files/certificates/aliyun-polardb.png">PolarDB 分布式版 V2.0</a>、<a href="https://www.raymondzylei.me/files/certificates/aliyun-pai-artlab.png">PAI ArtLab 设计基础</a>、<a href="https://www.raymondzylei.me/files/certificates/aliyun-vision-basic.png">VISION 设计入门</a>、<a href="https://www.raymondzylei.me/files/certificates/aliyun-vision-advanced.png">VISION 设计进阶</a>、<a href="https://www.raymondzylei.me/files/certificates/aliyun-content.png">大模型内容创作</a></dd>
+          <dt>Google</dt><dd><a href="https://www.raymondzylei.me/files/certificates/google-gemini.pdf">Gemini 高校学生认证</a>、<a href="https://www.raymondzylei.me/files/certificates/google-discover-ai.pdf">探索日常生活中的人工智能</a></dd>
+          <dt>HackerRank</dt><dd><a href="https://www.raymondzylei.me/files/certificates/hackerrank-python.pdf">Python 基础</a>、<a href="https://www.raymondzylei.me/files/certificates/hackerrank-sql.pdf">SQL 基础</a>、<a href="https://www.raymondzylei.me/files/certificates/hackerrank-problem-solving.pdf">问题解决基础</a></dd>
+          <dt>Hugging Face</dt><dd><a href="https://www.raymondzylei.me/files/certificates/hf-agents.png">智能体基础</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-mcp.png">MCP 基础</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-mcp-automation.png">MCP 生产自动化</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-llm.png">大语言模型基础</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-fine-tuning.png">语言模型微调</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-sft.png">监督微调</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-preference.png">偏好对齐</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-grpo.png">GRPO 基础</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-vlm.png">视觉语言模型</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-robotics.png">经典机器人学</a></dd>
         </dl>
       </section>
       <footer><span>雷章越</span><span>2 / 2</span></footer>

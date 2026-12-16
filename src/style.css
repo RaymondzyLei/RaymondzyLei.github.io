@@ -275,6 +275,7 @@ html[data-lang="en"] body [lang="zh-CN"] {
   inset: 0;
   z-index: 40;
   padding: var(--s-96) var(--s-24) var(--s-48);
+  overflow-y: auto;
   background: rgba(247, 248, 250, 0.94);
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
@@ -312,7 +313,8 @@ html[data-lang="en"] body [lang="zh-CN"] {
 
 @media (min-width: 768px) {
   .nav {
-    width: auto;
+    width: max-content;
+    white-space: nowrap;
     min-width: 0;
   }
 
@@ -332,6 +334,17 @@ html[data-lang="en"] body [lang="zh-CN"] {
   .nav__toggle,
   .menu {
     display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 899px) {
+  .nav__brand {
+    margin-right: var(--s-4);
+    padding-inline: var(--s-8);
+  }
+
+  .nav__links a {
+    padding-inline: var(--s-8);
   }
 }
 
@@ -650,7 +663,8 @@ h2 {
 }
 
 /* ───────── Projects ───────── */
-.showcase {
+.showcase,
+.certificate-browser {
   display: grid;
   gap: var(--s-64);
 }
@@ -835,7 +849,8 @@ h2 {
 }
 
 @media (min-width: 1024px) {
-  .showcase {
+  .showcase,
+  .certificate-browser {
     grid-template-columns: minmax(0, 1fr) 440px;
     align-items: start;
   }
@@ -844,6 +859,63 @@ h2 {
     position: sticky;
     top: var(--s-96);
     display: block;
+  }
+}
+
+/* The issuer list stays usable without the desktop image preview. */
+.certificate-groups {
+  border-bottom: 1px solid var(--line);
+}
+
+.certificate-groups summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  padding-block: var(--s-16);
+  border-top: 1px solid var(--line);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.certificate-groups summary::-webkit-details-marker {
+  display: none;
+}
+
+.certificate-groups summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.certificate-groups details[open] summary::after {
+  content: "−";
+}
+
+.certificate-groups .note {
+  font-size: 16px;
+  line-height: 24px;
+  padding: var(--s-12) var(--s-4) var(--s-12) var(--s-16);
+}
+
+.certificate-browser:not(:has(details[open])) .showcase__preview {
+  display: none;
+}
+
+.certificate-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: var(--s-12);
+}
+
+@media (min-width: 1024px) {
+  .certificate-groups .is-active {
+    color: var(--accent);
+    box-shadow: inset 2px 0 var(--accent);
   }
 }
 

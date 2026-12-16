@@ -84,6 +84,9 @@
 ]
 
 #pagebreak()
+#set text(size: 10.5pt)
+#set par(leading: 0.6em, spacing: 6pt)
+#set list(spacing: 6pt)
 
 = 算法与工程实践
 
@@ -104,7 +107,7 @@
 = 竞赛获奖
 
 #grid(
-  columns: (1fr, auto, auto), column-gutter: 13pt, row-gutter: 10pt,
+  columns: (1fr, auto, auto), column-gutter: 13pt, row-gutter: 6pt,
   align: (left, left, right),
   [全国大学生计算机系统能力大赛操作系统设计赛 · 功能挑战赛道], [#certificate("csdc-2026")[全国二等奖]], [2026 年],
   [第二届 CCF 算法能力大赛全国决赛 · 本科一年级组], [#certificate("cacc-final")[银奖 / 二等奖]], [2026 年],
@@ -117,11 +120,41 @@
 = 专业技能
 
 #grid(
-  columns: (auto, 1fr), column-gutter: 14pt, row-gutter: 10pt,
+  columns: (auto, 1fr), column-gutter: 12pt, row-gutter: 6pt,
   [*编程语言*], [C/C++、Python、Rust、TypeScript],
   [*系统与开发*], [RISC-V、QEMU、Git、Docker、GitHub Actions、React、Vite、FastAPI、Redis、Vitest、pytest],
   [*AGENT 开发*], [oh-my-pi、mattpocock/skills、Codex、Claude Code、Antigravity、Cursor、TRAE、Qoder、WorkBuddy、OpenCode],
   [*机器学习*], [PyTorch、Burn；相关课程：CS229（机器学习）、CS231n（计算机视觉）],
-  [*开发者认证*], [华为鲲鹏#certificate("kunpeng-hpc")[高性能计算开发者]、#certificate("kunpeng-app")[应用开发者]],
   [*语言能力*], [普通话（母语）、粤语（流利）、英语（流畅，托福 97 分）],
+)
+
+= 认证与课程证书
+
+#let proof(file, label) = box(link(site + "/files/certificates/" + file, label))
+#grid(
+  columns: (auto, 1fr), column-gutter: 12pt, row-gutter: 6pt,
+  [*华为鲲鹏*], [#certificate("kunpeng-hpc")[高性能计算开发者]、#certificate("kunpeng-app")[应用开发者]],
+  [*阿里云*], [#proof("aliyun-bailian.png")[百炼智能体应用]、
+    #proof("aliyun-rag.png")[RAG 应用构建及优化]、
+    #proof("aliyun-spring-ai.png")[Spring AI 入门]、
+    #proof("aliyun-polardb.png")[PolarDB 分布式版 V2.0]、
+    #proof("aliyun-pai-artlab.png")[PAI ArtLab 设计基础]、
+    #proof("aliyun-vision-basic.png")[VISION 设计入门]、
+    #proof("aliyun-vision-advanced.png")[VISION 设计进阶]、
+    #proof("aliyun-content.png")[大模型内容创作]],
+  [*Google*], [#proof("google-gemini.pdf")[Gemini 高校学生认证]、
+    #proof("google-discover-ai.pdf")[探索日常生活中的人工智能]],
+  [*HackerRank*], [#proof("hackerrank-python.pdf")[Python 基础]、
+    #proof("hackerrank-sql.pdf")[SQL 基础]、
+    #proof("hackerrank-problem-solving.pdf")[问题解决基础]],
+  [*Hugging Face*], [#proof("hf-agents.png")[智能体基础]、
+    #proof("hf-mcp.png")[MCP 基础]、
+    #proof("hf-mcp-automation.png")[MCP 生产自动化]、
+    #proof("hf-llm.png")[大语言模型基础]、
+    #proof("hf-fine-tuning.png")[语言模型微调]、
+    #proof("hf-sft.png")[监督微调]、
+    #proof("hf-preference.png")[偏好对齐]、
+    #proof("hf-grpo.png")[GRPO 基础]、
+    #proof("hf-vlm.png")[视觉语言模型]、
+    #proof("hf-robotics.png")[经典机器人学]],
 )
