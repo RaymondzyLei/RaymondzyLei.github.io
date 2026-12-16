@@ -96,7 +96,7 @@ const sectionObserver = new IntersectionObserver(
   },
   { rootMargin: "-40% 0px -55% 0px" },
 );
-for (const id of ["top", "about", "projects", "research", "awards", "notes", "contact"]) {
+for (const id of ["top", "about", "projects", "research", "awards", "certificates", "notes", "contact"]) {
   const section = document.getElementById(id);
   if (section) sectionObserver.observe(section);
 }
@@ -179,6 +179,35 @@ for (const showcase of $$(".showcase")) {
   }
   setSlide(0);
 }
+
+/* Certificates: keep full-size originals behind links, load only the selected preview. */
+const certificateGroups = $(".certificate-groups")!;
+const certificateImage = $<HTMLImageElement>(".certificate-frame img")!;
+let currentCertificate: HTMLAnchorElement | null = null;
+
+function previewCertificate(link: HTMLAnchorElement | null) {
+  if (link === currentCertificate) return;
+  currentCertificate?.classList.remove("is-active");
+  currentCertificate = link;
+  if (!link) return;
+  link.classList.add("is-active");
+  const file = link.pathname.split("/").pop()!.replace(/\.(png|pdf)$/, ".webp");
+  certificateImage.src = `/img/certificates/${file}`;
+}
+
+for (const group of certificateGroups.querySelectorAll("details")) {
+  group.addEventListener("toggle", () => {
+    if (group.open) previewCertificate(group.querySelector("a"));
+    else if (group.contains(currentCertificate)) {
+      previewCertificate(certificateGroups.querySelector("details[open] a"));
+    }
+  });
+  for (const link of group.querySelectorAll("a")) {
+    link.addEventListener("mouseenter", () => previewCertificate(link));
+    link.addEventListener("focus", () => previewCertificate(link));
+  }
+}
+previewCertificate(certificateGroups.querySelector("details[open] a"));
 
 /* A small generals.io board for the bot preview ──── */
 const board = $("#board");
