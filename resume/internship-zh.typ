@@ -134,6 +134,7 @@
 #grid(
   columns: (auto, 1fr), column-gutter: 12pt, row-gutter: 6pt,
   [*华为鲲鹏*], [#certificate("kunpeng-hpc")[高性能计算开发者]、#certificate("kunpeng-app")[应用开发者]],
+  [*华为昇腾*], [#proof("ascend-operator.pdf")[算子开发者]、#proof("ascend-training.pdf")[训练开发者]、#proof("ascend-inference.pdf")[推理开发者]],
   [*阿里云*], [#proof("aliyun-bailian.png")[百炼智能体应用]、
     #proof("aliyun-rag.png")[RAG 应用构建及优化]、
     #proof("aliyun-spring-ai.png")[Spring AI 入门]、
