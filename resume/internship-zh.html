@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>雷章越｜实习简历</title>
+  <style>
+    :root {
+      --blue: #183f64;
+      --muted: #475b70;
+      --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #16212b;
+      background: #edf1f5;
+      font: 16px/1.65 "Noto Serif SC", "Songti SC", "SimSun", serif;
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, h3, p, ul, dl, dd { margin: 0; }
+    main { max-width: 904px; margin: 32px auto 80px; }
+    .sheet {
+      padding: 56px 72px 40px;
+      background: white;
+      box-shadow: 0 4px 24px #183f6410, 0 1px 4px #183f6414;
+    }
+    .sheet + .sheet { margin-top: 32px; }
+    .identity { text-align: center; }
+    h1 { font-size: 36px; line-height: 40px; letter-spacing: .12em; }
+    .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 24px;
+      margin-top: 16px;
+      font: 14px/20px var(--sans);
+    }
+    a { color: var(--blue); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    a:hover { color: #116cb5; }
+    :focus-visible { outline: 2px solid #1473bf; outline-offset: 3px; }
+    ::selection { background: #ffe5a1; color: #142436; }
+    h2 {
+      color: var(--blue);
+      font: 600 18px/28px var(--sans);
+      letter-spacing: .06em;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--blue);
+    }
+    section + section, .identity + section { margin-top: 28px; }
+    #statement { min-height: calc(33px + 5lh); }
+    article + article { margin-top: 20px; }
+    article header, footer, .controls { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; }
+    h3 { font: 600 16px/24px var(--sans); color: #101b26; }
+    .meta, footer { color: var(--muted); font: 14px/20px var(--sans); font-variant-numeric: tabular-nums; }
+    .meta a + a { margin-left: 16px; }
+    p, ul { margin-top: 8px; }
+    p, li, dd { text-wrap: pretty; }
+    ul { padding-left: 1.3em; }
+    li + li { margin-top: 8px; }
+    li::marker { color: var(--blue); }
+    strong, dt { font-weight: 700; }
+    .results { display: flex; flex-wrap: wrap; gap: 0 24px; }
+    .awards, dl { display: grid; gap: 8px 20px; }
+    .awards { padding: 0; list-style: none; grid-template-columns: 1fr auto auto; }
+    .awards li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; margin: 0; }
+    .awards time { color: var(--muted); }
+    dl { grid-template-columns: auto 1fr; }
+    #certificates a { white-space: nowrap; }
+    footer { margin-top: 40px; font-size: 12px; }
+    button, dialog { font: 14px/20px var(--sans); }
+    button {
+      background: var(--blue);
+      color: white;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { background: #235b8d; }
+    button:active { background: #102c46; }
+    #review { position: fixed; right: 24px; bottom: 24px; box-shadow: 0 2px 10px #183f6430; }
+    dialog { width: min(92vw, 540px); padding: 24px; border: 0; border-radius: 16px; color: #16212b; }
+    dialog::backdrop { background: #122a414d; }
+    .controls { align-items: center; }
+    .controls label { font-size: 18px; font-weight: 600; }
+    #close { color: var(--blue); background: transparent; padding: 8px; }
+    #close:hover { background: #edf1f5; }
+    textarea { width: 100%; height: min(40vh, 320px); resize: vertical; padding: 12px; margin: 12px 0; border: 1px solid #98aabd; border-radius: 8px; font: 16px/24px var(--sans); color: inherit; }
+    #status { color: var(--muted); flex: 1; }
+    @media screen and (max-width: 904px) {
+      main { margin: 0 0 64px; }
+      .sheet { padding: 32px 24px 24px; }
+      .sheet + .sheet { margin-top: 16px; }
+      .contacts { gap: 8px 16px; }
+      #review { bottom: 12px; right: 12px; }
+    }
+    @media screen and (max-width: 640px) {
+      .contacts { flex-direction: column; }
+      article header { flex-direction: column; }
+      .awards { grid-template-columns: 1fr auto; row-gap: 12px; }
+      .awards li { row-gap: 2px; }
+      .awards li > span:first-child { grid-column: 1 / -1; }
+      .awards time { font-size: 14px; }
+      dl { gap: 4px; grid-template-columns: 1fr; }
+      dt:not(:first-child) { margin-top: 8px; }
+    }
+    @page { size: A4; margin: 13mm 15mm; }
+    @media print {
+      :root { background: white; font-size: 10pt; line-height: 1.55; }
+      main { margin: 0; max-width: none; }
+      .sheet { box-shadow: none; padding: 0; min-height: 269mm; display: flex; flex-direction: column; }
+      .sheet + .sheet { margin: 0; break-before: page; }
+      h1 { font-size: 23pt; line-height: 1.2; }
+      h2 { font-size: 12pt; line-height: 1.4; margin-bottom: 8pt; }
+      h3 { font-size: 11.5pt; line-height: 1.4; }
+      .meta, .contacts { font-size: 9.5pt; line-height: 1.4; }
+      .contacts { gap: 12pt; margin-top: 9pt; }
+      section + section, .identity + section { margin-top: 16pt; }
+      article + article { margin-top: 12pt; }
+      p, ul, li + li { margin-top: 5pt; }
+      #page-1 { line-height: 1.35; }
+      #page-1 section { margin-top: 10pt; }
+      #page-1 h2 { margin-bottom: 6pt; }
+      #page-1 article + article { margin-top: 8pt; }
+      #page-1 p, #page-1 ul, #page-1 li + li { margin-top: 3.5pt; }
+      .awards, dl { gap: 6pt 12pt; }
+      #page-2 { font-size: 9.75pt; line-height: 1.35; }
+      #page-2 section + section { margin-top: 10pt; }
+      #page-2 article + article { margin-top: 8pt; }
+      #page-2 h2 { margin-bottom: 6pt; }
+      #page-2 dl, #page-2 .awards { row-gap: 4pt; }
+      footer { margin-top: auto; padding-top: 8pt; }
+      #review, dialog, dialog::backdrop { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="sheet" id="page-1">
+      <header class="identity">
+        <h1>雷章越</h1>
+        <div class="contacts">
+          <span>159 1853 0509</span>
+          <a href="mailto:raymond.zy.lei@outlook.com">raymond.zy.lei@outlook.com</a>
+          <a href="https://www.raymondzylei.me/">raymondzylei.me</a>
+          <a href="https://github.com/RaymondzyLei">GitHub：RaymondzyLei</a>
+        </div>
+      </header>
+      <section id="statement">
+        <h2>个人陈述</h2>
+      </section>
+      <section id="education">
+        <h2>教育背景</h2>
+        <article id="ustc">
+          <header><h3>中国科学技术大学　少年班学院</h3><span class="meta">2025.09 至今</span></header>
+          <p>计算机科学与技术专业，本科二年级，攻读工学学士学位。就读于安虹教授创办的华夏计算机科技英才班，全校同年级 2,116 人中有 60 人入选。</p>
+          <p class="results"><strong>绩点 3.74/4.30</strong><strong>专业排名 27/147</strong><span>平均分 88.04/100</span></p>
+          <p><strong>核心课程：</strong>系统程序设计基础 95 分，课程排名前 10；线性代数 B1 90 分，课程排名前 15。</p>
+        </article>
+        <article id="finance">
+          <header><h3>中国科学技术大学　管理学院金融学辅修</h3><span class="meta">2026 年至今</span></header>
+          <p>修读微观经济学、公司金融和金融计量经济学，学习企业投融资决策与风险收益分析，探索如何将统计建模与计算机技术用于量化交易和金融数据分析。</p>
+        </article>
+        <article id="nus">
+          <header><h3>新加坡国立大学　计算学院暑期研习班</h3><span class="meta">2026.05.09 – 2026.07.30</span></header>
+          <p>完成<a href="https://www.raymondzylei.me/files/nus-sicp-certificate.pdf">《计算机程序的构造和解释》（SICP）</a>课程。围绕函数式编程与程序抽象，学习如何用递归分解问题、用高阶函数抽取通用的计算过程。</p>
+        </article>
+      </section>
+      <section id="engineering">
+        <h2>系统与软件项目</h2>
+        <article id="nexos">
+          <header><h3>NexOS Agent-OS｜面向智能体的 RISC-V 操作系统内核扩展</h3><span class="meta">2026.03 – 2026.08</span></header>
+          <p>在 RISC-V 教学操作系统中，为智能体提供任务调度、文件检索和模型调用接口。项目获<a href="https://www.raymondzylei.me/files/csdc-2026-certificate.pdf">全国大学生计算机系统能力大赛全国二等奖</a>。</p>
+          <ul>
+            <li id="scheduling"><strong>进程与调度：</strong>为每个进程维护独立的智能体上下文，用事件循环处理心跳、进程间通信和文件事件。随等待时间提高任务优先级，降低低优先级任务长期得不到调度的风险。</li>
+            <li id="agentfs"><strong>文件系统：</strong>为 AgentFS 实现语义属性、索引和批量元数据操作。在 20 次 QEMU 启动中完成 10 组 AB/BA 交叉对照实验，<strong>元数据操作开销降低 74.9%</strong>，全部运行成功。</li>
+            <li id="reprolab"><strong>性能验证：</strong>在独立的索引对比实验中，内核方案的索引速度达到应用层方案的 <strong>16.2 倍</strong>。搭建 ReproLab 实验流程，用 SHA-256 关联各次实验记录与产物，方便复核结果。</li>
+            <li id="proxy"><strong>模型调用：</strong>设计结构化工具调用接口，通过 virtio-serial 代理连接虚拟机内的智能体与大语言模型服务。</li>
+          </ul>
+        </article>
+        <article id="class-arrange">
+          <header><h3>class-arrange｜中国科大排课工具</h3><span class="meta"><a href="https://github.com/RaymondzyLei/class-arrange">项目源码</a><a href="https://class-arrange.raymondzylei.me/">在线体验</a></span></header>
+          <p>用 Python 整合课程与评课数据，以 React 和 TypeScript 实现课表搜索、冲突检测和方案分享。</p>
+          <ul>
+            <li id="course-search"><strong>组合搜索：</strong>在 Web Worker 中枚举课表，增量更新冲突数，用固定容量的最大堆保留最优方案。</li>
+            <li id="course-tests"><strong>算法验证：</strong>用 <a href="https://github.com/RaymondzyLei/class-arrange/blob/HEAD/src/utils/arrangementEngine.test.ts">320 组对照用例</a>核对结果与排序。测试遍历 <strong>65,536 种组合</strong>时，最多同时保留 <strong>100 个候选方案</strong>。</li>
+          </ul>
+        </article>
+      </section>
+      <footer><span>雷章越</span><span>1 / 2</span></footer>
+    </div>
+    <div class="sheet" id="page-2">
+      <section id="practice">
+        <h2>算法与工程实践</h2>
+        <article id="vit">
+          <header><h3>医学图像分类模型压缩｜CCF 算法能力大赛全国决赛</h3><span class="meta">2026.04</span></header>
+          <p>参加第二届 CCF 算法能力大赛全国决赛 AI 赛道的模型轻量化挑战，目标是在降低视觉 Transformer 权重位宽的同时，保留模型区分不同病变程度的能力。</p>
+          <ul>
+            <li id="vit-task"><strong>分级任务：</strong>在 RetinaMNIST 数据集上训练 ViT-Small 分类器，根据眼底照片将糖尿病视网膜病变的严重程度划分为五个等级。</li>
+            <li id="vit-quantization"><strong>权重量化：</strong>分别采用 GPTQ 和 AWQ 压缩模型权重。GPTQ 在逐层量化时补偿舍入误差，AWQ 根据输入激活调整通道缩放，减少量化对关键权重的影响。</li>
+            <li id="vit-distillation"><strong>知识蒸馏：</strong>保留全精度模型作为教师，将其学到的分级信息迁移到量化后的学生模型，弥补降低权重精度带来的分类性能损失。</li>
+            <li id="vit-evaluation"><strong>实验结果：</strong>以 F1 分数评估分级效果。经过蒸馏，<strong>4 比特学生模型的 F1 分数高于基线</strong>，团队在该项挑战中位居参赛队伍前列。</li>
+          </ul>
+        </article>
+        <article id="cs229">
+          <header><h3>CS229 深度学习课程实践｜Python 与 Rust</h3><span class="meta">2026.03 – 2026.07</span></header>
+          <ul>
+            <li><a href="https://github.com/RaymondzyLei/learn-ml/blob/HEAD/src_py/optimizing-model-parameters.py">PyTorch 训练与评估</a>：在 FashionMNIST 上构建包含两个隐藏层的多层感知机，完成服饰图像十分类。用交叉熵损失和随机梯度下降训练，在测试阶段关闭梯度计算，逐轮记录平均损失和分类准确率。</li>
+            <li><a href="https://github.com/RaymondzyLei/learn-ml/blob/HEAD/src/model.rs">Rust 与 Burn 模型实现</a>：实现双层卷积网络的前向计算，用自适应平均池化将特征图统一到 8 × 8，再经全连接层输出十类得分。在 WGPU 后端完成模型初始化。</li>
+          </ul>
+        </article>
+      </section>
+      <section id="awards">
+        <h2>竞赛获奖</h2>
+        <ul class="awards">
+          <li><span>全国大学生计算机系统能力大赛操作系统设计赛 · 功能挑战赛道</span><a href="https://www.raymondzylei.me/files/csdc-2026-certificate.pdf">全国二等奖</a><time>2026 年</time></li>
+          <li><span>第二届 CCF 算法能力大赛全国决赛 · 本科一年级组</span><a href="https://www.raymondzylei.me/files/cacc-final-certificate.pdf">银奖 / 二等奖</a><time>2026 年</time></li>
+          <li><span>第二届 CCF 算法能力大赛区域赛 · 本科一年级组</span><a href="https://www.raymondzylei.me/files/cacc-regional-certificate.pdf">二等奖</a><time>2025 年</time></li>
+          <li><span>中国科大少年班学院 × 深度机智物理智能开放黑客松</span><a href="https://www.raymondzylei.me/files/ustc-hackathon-certificate.pdf">团队第二名</a><time>2026 年</time></li>
+          <li><span>第 41 届全国中学生物理竞赛</span><a href="https://www.raymondzylei.me/files/cpho-2024-certificate.pdf">省一等奖</a><time>2024 年</time></li>
+          <li><span>全国中学生数学竞赛初赛</span><span>三等奖</span><time>2024 年</time></li>
+        </ul>
+      </section>
+      <section id="skills">
+        <h2>专业技能</h2>
+        <dl>
+          <dt>编程语言</dt><dd>C/C++、Python、Rust、TypeScript</dd>
+          <dt>系统与开发</dt><dd>RISC-V、QEMU、Git、Docker、GitHub&nbsp;Actions、React、Vite、FastAPI、Redis、Vitest、pytest</dd>
+          <dt>AGENT 开发</dt><dd>oh-my-pi、mattpocock/skills、Codex、Claude&nbsp;Code、Antigravity、Cursor、TRAE、Qoder、WorkBuddy、OpenCode</dd>
+          <dt>机器学习</dt><dd>PyTorch、Burn；相关课程：CS229（机器学习）、CS231n（计算机视觉）</dd>
+          <dt>语言能力</dt><dd>普通话（母语）、粤语（流利）、<span style="white-space: nowrap">英语（流畅，托福 97 分）</span></dd>
+        </dl>
+      </section>
+      <section id="certificates">
+        <h2>认证与课程证书</h2>
+        <dl>
+          <dt>华为鲲鹏</dt><dd><a href="https://www.raymondzylei.me/files/kunpeng-hpc-certificate.pdf">高性能计算开发者</a>、<a href="https://www.raymondzylei.me/files/kunpeng-app-certificate.pdf">应用开发者</a></dd>
+          <dt>华为昇腾</dt><dd><a href="https://www.raymondzylei.me/files/certificates/ascend-operator.pdf">算子开发者</a>、<a href="https://www.raymondzylei.me/files/certificates/ascend-training.pdf">训练开发者</a>、<a href="https://www.raymondzylei.me/files/certificates/ascend-inference.pdf">推理开发者</a></dd>
+          <dt>阿里云</dt><dd><a href="https://www.raymondzylei.me/files/certificates/aliyun-bailian.png">百炼智能体应用</a>、<a href="https://www.raymondzylei.me/files/certificates/aliyun-rag.png">RAG 应用构建及优化</a>、<a href="https://www.raymondzylei.me/files/certificates/aliyun-spring-ai.png">Spring AI 入门</a>、<a href="https://www.raymondzylei.me/files/certificates/aliyun-polardb.png">PolarDB 分布式版 V2.0</a>、<a href="https://www.raymondzylei.me/files/certificates/aliyun-pai-artlab.png">PAI ArtLab 设计基础</a>、<a href="https://www.raymondzylei.me/files/certificates/aliyun-vision-basic.png">VISION 设计入门</a>、<a href="https://www.raymondzylei.me/files/certificates/aliyun-vision-advanced.png">VISION 设计进阶</a>、<a href="https://www.raymondzylei.me/files/certificates/aliyun-content.png">大模型内容创作</a></dd>
+          <dt>Google</dt><dd><a href="https://www.raymondzylei.me/files/certificates/google-gemini.pdf">Gemini 高校学生认证</a>、<a href="https://www.raymondzylei.me/files/certificates/google-discover-ai.pdf">探索日常生活中的人工智能</a></dd>
+          <dt>HackerRank</dt><dd><a href="https://www.raymondzylei.me/files/certificates/hackerrank-python.pdf">Python 基础</a>、<a href="https://www.raymondzylei.me/files/certificates/hackerrank-sql.pdf">SQL 基础</a>、<a href="https://www.raymondzylei.me/files/certificates/hackerrank-problem-solving.pdf">问题解决基础</a></dd>
+          <dt>Hugging Face</dt><dd><a href="https://www.raymondzylei.me/files/certificates/hf-agents.png">智能体基础</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-mcp.png">MCP 基础</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-mcp-automation.png">MCP 生产自动化</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-llm.png">大语言模型基础</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-fine-tuning.png">语言模型微调</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-sft.png">监督微调</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-preference.png">偏好对齐</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-grpo.png">GRPO 基础</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-vlm.png">视觉语言模型</a>、<a href="https://www.raymondzylei.me/files/certificates/hf-robotics.png">经典机器人学</a></dd>
+        </dl>
+      </section>
+      <footer><span>雷章越</span><span>2 / 2</span></footer>
+    </div>
+  </main>
+  <button id="review" type="button" aria-haspopup="dialog">写批注</button>
+  <dialog aria-labelledby="review-label">
+    <div class="controls"><label id="review-label" for="notes">简历批注</label><button id="close" type="button">关闭</button></div>
+    <p>选中简历中的文字再点「批注选文」，可将原文追加到这里。</p>
+    <textarea id="notes" autofocus placeholder="写下修改意见…"></textarea>
+    <div class="controls"><span role="status" id="status">批注只保存在本浏览器</span><button id="copy" type="button">复制全部批注</button></div>
+  </dialog>
+  <script>
+    const key = 'internship-zh-notes';
+    const main = document.querySelector('main');
+    const dialog = document.querySelector('dialog');
+    const review = document.getElementById('review');
+    const notes = document.getElementById('notes');
+    const message = document.getElementById('status');
+    let quote = '';
+    try { notes.value = localStorage.getItem(key) || ''; } catch { message.textContent = '存储不可用，请在关闭页面前复制批注'; }
+    document.addEventListener('selectionchange', () => {
+      if (dialog.open) return;
+      const s = getSelection();
+      quote = main.contains(s.anchorNode) && main.contains(s.focusNode) ? s.toString().trim() : '';
+      review.textContent = quote ? '批注选文' : '写批注';
+    });
+    review.addEventListener('mousedown', e => e.preventDefault());
+    review.addEventListener('click', () => {
+      dialog.showModal();
+      if (quote) {
+        notes.value += (notes.value.trim() ? '\n\n' : '') + '「' + quote + '」\n';
+        notes.scrollTop = notes.scrollHeight;
+        quote = '';
+        review.textContent = '写批注';
+      }
+      notes.setSelectionRange(notes.value.length, notes.value.length);
+    });
+    notes.addEventListener('input', () => {
+      try {
+        localStorage.setItem(key, notes.value);
+        message.textContent = '已保存到本浏览器';
+      } catch { message.textContent = '无法保存，请在关闭页面前复制批注'; }
+    });
+    document.getElementById('close').onclick = () => dialog.close();
+    document.getElementById('copy').onclick = async () => {
+      if (!notes.value.trim()) { notes.focus(); return; }
+      try {
+        await navigator.clipboard.writeText(notes.value);
+        message.textContent = '已复制，可粘贴到对话中';
+      } catch {
+        notes.select();
+        message.textContent = '已选中全部批注，请手动复制';
+      }
+    };
+  </script>
+</body>
+</html>
