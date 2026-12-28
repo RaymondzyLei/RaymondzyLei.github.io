@@ -13,7 +13,7 @@ const PAD = 80;
 const MIN_HEIGHT = 1440;
 const QR_CARD = 220;
 const SANS = '"Geist Variable", "Noto Sans SC Variable", system-ui, sans-serif';
-const SERIF = '"Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif';
+const SERIF = '"Essay Serif", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif';
 const CLOSERS = "，。、；：！？）》」』”’,.;:!?)]}";
 
 type Ctx = CanvasRenderingContext2D;

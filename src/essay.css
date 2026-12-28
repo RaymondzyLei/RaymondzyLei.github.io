@@ -1,3 +1,20 @@
+/* Serif of the essay text: a subset of Noto Serif SC Variable built by scripts/subset-serif.mjs,
+   so phones and other devices without a Chinese serif still show the same face (~220 KB). */
+@font-face {
+  font-family: "Essay Serif";
+  src: url(./assets/fonts/essay-body.woff2) format("woff2-variations");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Essay Serif";
+  src: url(./assets/fonts/essay-body-latin.woff2) format("woff2-variations");
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+0-24F;
+}
+
 /* ───────── Essay page ───────── */
 /* Reading progress: drawn only by browsers with scroll-driven animations. */
 .progress {
@@ -27,6 +44,7 @@
 
 /* A short essay still fills the first screen, so the footer never rides up under the title. */
 .essay-page {
+  --font-serif: "Essay Serif", var(--font-serif-system);
   min-height: 100svh;
   padding-block: var(--s-96);
 }

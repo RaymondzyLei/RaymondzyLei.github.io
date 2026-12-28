@@ -1,3 +1,20 @@
+/* Serif for the essay titles on this page: a subset of Noto Serif SC Variable built by
+   scripts/subset-serif.mjs (a few KB instead of the full 6.5 MB font). */
+@font-face {
+  font-family: "Essay Title Serif";
+  src: url(./assets/fonts/essay-titles.woff2) format("woff2-variations");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Essay Title Serif";
+  src: url(./assets/fonts/essay-titles-latin.woff2) format("woff2-variations");
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+0-24F;
+}
+
 /* ───────── Tokens ───────── */
 :root {
   --bg: #f7f8fa;
@@ -24,7 +41,8 @@
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font: "Geist Variable", "Noto Sans SC Variable", system-ui, sans-serif;
-  --font-serif: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", var(--font);
+  --font-serif-system: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+  --font-serif: "Essay Title Serif", var(--font-serif-system);
 
   color-scheme: light;
 }

@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev": "node scripts/subset-serif.mjs && vite",
+    "build": "node scripts/subset-serif.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },
@@ -18,8 +18,10 @@
   },
   "packageManager": "pnpm@12.29.0",
   "devDependencies": {
+    "@fontsource-variable/noto-serif-sc": "^6.0.0",
     "@phosphor-icons/core": "^2.1.1",
     "@types/qrcode": "^1.5.6",
+    "subset-font": "^2.10.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"
   },
