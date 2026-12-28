@@ -62,6 +62,7 @@ strips.forEach((strip, s) => {
     button.type = "button";
     button.className = "essay-sheet";
     button.dataset.full = sheet.full;
+    button.dataset.caption = "物理竞赛手稿选页";
     button.setAttribute("aria-label", "放大图片 · Enlarge");
     const img = new Image();
     img.src = sheet.thumb;
@@ -82,14 +83,21 @@ const lightboxImage = lightbox.querySelector("img")!;
 const previous = lightbox.querySelector<HTMLButtonElement>(".essay-lightbox__nav--prev")!;
 const next = lightbox.querySelector<HTMLButtonElement>(".essay-lightbox__nav--next")!;
 const counter = lightbox.querySelector<HTMLElement>(".essay-lightbox__count")!;
+const lightboxCaption = lightbox.querySelector<HTMLElement>(".essay-lightbox__caption")!;
 let items: HTMLButtonElement[] = [];
 let current = 0;
+for (const figure of document.querySelectorAll<HTMLElement>(".essay-figure")) {
+  figure.querySelector<HTMLButtonElement>(".essay-figure__zoom")!.dataset.caption = figure.querySelector("figcaption")!.textContent ?? "";
+}
 
 function showItem(index: number) {
   current = index;
   const source = items[index].querySelector("img")!;
   lightboxImage.src = items[index].dataset.full ?? source.currentSrc ?? source.src;
   lightboxImage.alt = source.alt;
+  const caption = items[index].dataset.caption ?? "";
+  lightboxCaption.textContent = caption;
+  lightboxCaption.hidden = caption === "";
   counter.textContent = `${index + 1} / ${items.length}`;
   previous.disabled = index === 0;
   next.disabled = index === items.length - 1;
