@@ -26,37 +26,7 @@
 <body>
   <a class="skip" href="#main"><span lang="zh-CN">跳到正文</span><span lang="en">Skip to content</span></a>
 
-  <header class="nav" id="nav">
-    <a class="nav__brand" href="#top" aria-label="Raymond Lei">Raymond Lei</a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="#about"><span lang="zh-CN">关于</span><span lang="en">About</span></a>
-      <a href="#projects"><span lang="zh-CN">项目</span><span lang="en">Projects</span></a>
-      <a href="#research"><span lang="zh-CN">研究</span><span lang="en">Research</span></a>
-      <a href="#awards"><span lang="zh-CN">奖项</span><span lang="en">Awards</span></a>
-      <a href="#certificates"><span lang="zh-CN">证书</span><span lang="en">Certificates</span></a>
-      <a href="#notes"><span lang="zh-CN">笔记</span><span lang="en">Notes</span></a>
-      <a href="#contact"><span lang="zh-CN">联系</span><span lang="en">Contact</span></a>
-    </nav>
-    <button class="nav__lang" type="button" id="lang-toggle" aria-label="Switch language / 切换语言">
-      <i class="ico" data-icon="translate" aria-hidden="true"></i>
-      <span lang="zh-CN">EN</span><span lang="en">中文</span>
-    </button>
-    <button class="nav__toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu">
-      <span class="nav__bars" aria-hidden="true"><i></i><i></i></span>
-    </button>
-  </header>
-
-  <div class="menu" id="menu">
-    <nav aria-label="Mobile">
-      <a href="#about" style="--i:0"><span lang="zh-CN">关于</span><span lang="en">About</span></a>
-      <a href="#projects" style="--i:1"><span lang="zh-CN">项目</span><span lang="en">Projects</span></a>
-      <a href="#research" style="--i:2"><span lang="zh-CN">研究</span><span lang="en">Research</span></a>
-      <a href="#awards" style="--i:3"><span lang="zh-CN">奖项</span><span lang="en">Awards</span></a>
-      <a href="#certificates" style="--i:4"><span lang="zh-CN">证书</span><span lang="en">Certificates</span></a>
-      <a href="#notes" style="--i:5"><span lang="zh-CN">笔记</span><span lang="en">Notes</span></a>
-      <a href="#contact" style="--i:6"><span lang="zh-CN">联系</span><span lang="en">Contact</span></a>
-    </nav>
-  </div>
+  <!--@include src/partials/header.html-->
 
   <main id="main">
     <section class="hero" id="top">
@@ -483,34 +453,14 @@
 
     <section class="section" id="notes" aria-labelledby="notes-h">
       <div class="wrap split">
-        <h2 id="notes-h"><span lang="zh-CN">笔记</span><span lang="en">Notes</span></h2>
-        <ul class="notes">
+        <h2 id="notes-h"><span lang="zh-CN">随笔</span><span lang="en">Essays</span></h2>
+        <ul class="essays">
           <li>
-            <a class="note" href="https://github.com/RaymondzyLei/learn-rust" rel="noopener">
-              <span class="note__name"><span lang="zh-CN">Rust 学习记录</span><span lang="en">Learning Rust</span></span>
-              <span class="note__meta">Rust</span>
-              <i class="ico" data-icon="arrow-up-right" aria-hidden="true"></i>
-            </a>
-          </li>
-          <li>
-            <a class="note" href="https://github.com/RaymondzyLei/learn-ml" rel="noopener">
-              <span class="note__name"><span lang="zh-CN">机器学习学习记录</span><span lang="en">Learning machine learning</span></span>
-              <span class="note__meta">Python</span>
-              <i class="ico" data-icon="arrow-up-right" aria-hidden="true"></i>
-            </a>
-          </li>
-          <li>
-            <a class="note" href="https://github.com/RaymondzyLei/my-note-ustc" rel="noopener">
-              <span class="note__name"><span lang="zh-CN">中国科大课程与竞赛笔记</span><span lang="en">USTC course and contest notes</span></span>
-              <span class="note__meta">C++</span>
-              <i class="ico" data-icon="arrow-up-right" aria-hidden="true"></i>
-            </a>
-          </li>
-          <li>
-            <a class="note" href="https://github.com/RaymondzyLei/luogu" rel="noopener">
-              <span class="note__name"><span lang="zh-CN">洛谷题解</span><span lang="en">Luogu solutions</span></span>
-              <span class="note__meta">C++</span>
-              <i class="ico" data-icon="arrow-up-right" aria-hidden="true"></i>
+            <a class="essay-link" href="/essays/physics-olympiad-farewell/">
+              <span class="essay-link__title"><span lang="zh-CN">物理、物竞、告别</span><span lang="en">Physics, the Physics Olympiad, and Farewell</span></span>
+              <span class="essay-link__excerpt" lang="zh-CN">多年以后，在第四十一届物竞复赛考场上，LZY准会回想起在上海中心大厦看阻尼器的那个遥远的下午。</span>
+              <span class="essay-link__meta" lang="en">In Chinese</span>
+              <i class="ico" data-icon="arrow-right" aria-hidden="true"></i>
             </a>
           </li>
         </ul>
@@ -570,21 +520,6 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer__row">
-        <p>© 2026 Raymond Lei</p>
-        <a class="footer__top" href="#top">
-          <i class="ico" data-icon="arrow-up" aria-hidden="true"></i>
-          <span lang="zh-CN">回到顶部</span><span lang="en">Back to top</span>
-        </a>
-      </div>
-      <p class="footer__legal">
-        <a href="https://beian.miit.gov.cn/" rel="noopener">粤ICP备2026161085号</a>
-        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=44011202004418" rel="noopener">粤公网安备44011202004418号</a>
-        <a href="https://nicholasshu.com/" rel="noopener"><span lang="zh-CN">友情链接：舒屹扬</span><span lang="en">Friend: Nick Shu</span></a>
-      </p>
-    </div>
-  </footer>
+  <!--@include src/partials/footer.html-->
 </body>
 </html>

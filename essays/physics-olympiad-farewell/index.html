@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>物理、物竞、告别 · Raymond Lei</title>
+  <meta name="description" content="多年以后，在第四十一届物竞复赛考场上，LZY准会回想起在上海中心大厦看阻尼器的那个遥远的下午。" />
+  <meta name="theme-color" content="#F7F8FA" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="物理、物竞、告别" />
+  <meta property="og:description" content="多年以后，在第四十一届物竞复赛考场上，LZY准会回想起在上海中心大厦看阻尼器的那个遥远的下午。" />
+  <meta property="og:url" content="https://www.raymondzylei.me/essays/physics-olympiad-farewell/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("lang"); } catch (e) {}
+      var lang = saved || (navigator.language && navigator.language.toLowerCase().indexOf("zh") === 0 ? "zh" : "en");
+      var root = document.documentElement;
+      root.dataset.lang = lang;
+      root.lang = lang === "zh" ? "zh-CN" : "en";
+    })();
+  </script>
+  <script type="module" src="/src/essay.ts"></script>
+</head>
+<body>
+  <a class="skip" href="#main"><span lang="zh-CN">跳到正文</span><span lang="en">Skip to content</span></a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!--@include src/partials/header.html-->
+  <main id="main">
+    <article class="essay-page wrap" aria-labelledby="essay-title">
+      <header class="essay-page__head">
+        <h2><a href="/#notes"><span lang="zh-CN">随笔</span><span lang="en">Essays</span></a></h2>
+        <div class="essay-page__intro">
+          <h1 class="essay-page__title" id="essay-title"><span lang="zh-CN">物理、物竞、告别</span><span lang="en">Physics, the Physics Olympiad, and Farewell</span></h1>
+          <p class="essay-page__meta"><span lang="zh-CN" data-reading-time></span><span lang="en">In Chinese · <span data-reading-time></span></span></p>
+        </div>
+      </header>
+
+      <div class="essay-block">
+        <div class="essay-text" lang="zh-Hans">
+          <p class="essay-text__lead">多年以后，在第四十一届物竞复赛考场上，LZY准会回想起在上海中心大厦看阻尼器的那个遥远的下午。</p>
+          <p>回想起来，从初一开始学物理竞赛，到现在也已过了六年半。我的第一本物理教材是《物理竞赛教程》，圈内名叫小绿本；还有两本叫做黑白皮，我甚至已经忘了书名。</p>
+          <p>初中那时，学物理是快乐的。学校课内管得不严，每天不过是应付一些文科，划水一些理科，忽视一些英语。每到周三，放学便去机构上物竞课。机构在一栋老旧大楼的二楼，走上一段阴暗的楼梯就到了。楼下有家全家（FamilyMart），课间休息时我总去买一盒饭，加热了吃掉，每次都吃得很饱。初中的物竞讲得简单，我学得也轻松。下课时天色早已暗下来，我便骑车回家，或在附近闲逛，无所事事，也没有什么心事。</p>
+          <p>那时上课都有随堂小测，我常常考得很好。依稀记得，因为懒，课后作业总留到下次课那天借朋友的抄完。有一次小测考了满分，朋友打趣说：这人每次作业一抄，怎么还是考这么高。</p>
+          <p>那时的我，相信天赋，相信命运，怀疑努力。</p>
+          <p>之后是疫情，断断续续的核酸，无止境的网课。那段时间，我心不在焉地应付校内，剩下的时间都属于物理、物竞。小绿本、黑白皮，还有其他几本书，我全过了一遍。后来疫情放开，恍然发现，快中考了。</p>
+          <p>我就读的初中是全市最好的中学，想升它的高中，得通过一场校内考试，考数学和物理。那是我的希望。结果是：数学就是学不好，物理也许失手了吧——总之，没考上。</p>
+          <p>之后我只好心如死灰地准备中考。课内文科对我来说，嘿嘿。广州的竞赛资源大多集中在好高中，以我的中考水平根本够不着。那时的我以为，大概要和物理竞赛再也无缘了。</p>
+        </div>
+      </div>
+
+      <div class="essay-block">
+        <figure class="essay-figure" data-figure="linkage">
+          <button class="essay-figure__zoom" type="button" aria-label="放大图片 · Enlarge">
+            <img src="/img/essays/four-bar-linkage.webp" width="1202" height="590" loading="lazy" alt="物理教材截图：题 3-11，四连杆机构，已知杆 AB 的角速度，求杆 BC 和 CD 的角速度与角加速度" />
+          </button>
+          <figcaption>小绿本原题：四连杆机构</figcaption>
+        </figure>
+        <div class="essay-text" lang="zh-Hans">
+          <p>转机出现在父亲打听到我后来的高中在招竞赛生，于是拖着我去考试。那时心态很差，也没做什么特别的准备。但也许就像我抄作业也能考好小测一样，那场考试我考得不错，被后来指导我物理的两位王老师看上了。直到现在我还记得，卷子里有一道<button class="essay-ref" type="button" data-figure="linkage">小绿本的原题<i class="ico" data-icon="image" aria-hidden="true"></i></button>：一个多杆系统耦合，求某个节点的加速度，解法很巧，要对加速度关联很熟悉，不然就会做错。总之，我进了那所高中，得以继续学物竞。</p>
+          <p>我一直是相信命运的人。两位王老师的出现，极大地改写了我的人生轨迹——这份感激，我记到今天。</p>
+          <p>那时的我，怀疑天赋，相信命运，不相信努力。</p>
+          <p>高中第一个学期浑浑噩噩地过去了。我跟着学校物竞组学物理，跟着学校学课内，好在成绩还行，分科考试时似乎进了物化生年级前二十。分科分班后，我遇见了班主任——同样是物理老师的胡老师。</p>
+          <p>胡老师的物理课上得很好。我其实不喜欢课内物理，在我看来，它更像是出题人变着法子让我看错题、算错数，或没时间做完卷子，再扣掉一点分。但胡老师教给我的不只是应付课内物理，更多的是坚持，和不要偷懒。于是，不管压轴题多难算，我都有耐心做下去；不管步骤多繁琐，我都尽量一步一步写好，不给改卷人扣分的机会。我相信这些能力会一直让我受益：期末周在图书馆一坐就是一天的忍耐，应付十多场考试的定力——没有这些，我肯定做不到。</p>
+          <p>高考物理我考了98分，可惜错了一个实验题的填空。我曾答应过胡老师，不能因为这种失误输给非竞赛生——看来我依然有努力的空间。谢谢胡老师。</p>
+          <p>第二学期开始没多久，我意识到高考里语文和英语是瓶颈，物竞更可能是我的前途，于是停掉课内的课，一门心思学物竞。那段时间，每天陪着我的是物竞教材：新概念力学、程稼夫电磁学、题选、难题集萃，还有些杂七杂八的书。当然也有闲书——我在这期间读完了《沙丘》六部曲和《魔戒》。我总共写了三本手稿（受蔡子星老师影响；我从没听过蔡老师线下讲课，但他和质心教育对我的影响很大）。选几页放在这里：这些都是我学习最认真、最纯粹的时候写下的。</p>
+
+          <div class="essay-strip" data-manuscripts></div>
+          <p class="essay-strip__hint"><span lang="zh-CN">手稿选页：左右滑动查看，点击放大</span><span lang="en">Selected manuscript pages: scroll sideways, click to enlarge</span></p>
+          <p>那时的我，相信天赋，相信命运，相信努力。</p>
+          <p>七八月的暑假，我去了很多地方集训：南京、武汉、成都、厦门、长沙……模式大多是上午考试，下午讲题，晚上自习，每天反复。这让我更熟练地完成一套物竞试卷，也学会了不少旁门左道——动力学的各种定理、光力类比、麦克斯韦关系式、四维矢量等等。神奇的是，因为物竞几乎只在乎结果对不对，这些技巧反而很受用。集训有时老师带队，有时我自己一个人去，这些经历培养了我独立的能力。</p>
+          <p>然后是复赛。第四十一届复赛，比以往的考卷都难很多。我尽力完成，最后是省一。这个结果在我预期之内：我知道自己的能力进不了省队，我拿到了我想要的结果。之后却是迷茫——省一了，又如何呢？我回归高考，发现同学们进步明显，我不再能仅凭“天赋”占什么便宜：数学物理打个平手，语文英语劣势显著，排名一落千丈。</p>
+        </div>
+      </div>
+
+      <div class="essay-block">
+        <figure class="essay-figure" data-figure="wuhan">
+          <button class="essay-figure__zoom" type="button" aria-label="放大图片 · Enlarge">
+            <img src="/img/essays/wuhan-2025-q19.webp" width="1024" height="457" loading="lazy" alt="数学试卷截图：第 19 题，n 个盒子放入 k 个球，求 k 号球放入 k 号盒子的概率" />
+          </button>
+          <figcaption>25 届武汉九调第 19 题</figcaption>
+        </figure>
+        <div class="essay-text" lang="zh-Hans">
+          <p>中科大少年班的选拔让我重获希望。考数学和物理，那时我物理的水平还存留着，所以从24年年底到25年，我拼命学数学，各种刷题，甚至少年班营一的数学考题撞上<button class="essay-ref" type="button" data-figure="wuhan">25届武汉九调的压轴题<i class="ico" data-icon="image" aria-hidden="true"></i></button>，都被我认了出来。那段时间学得很累，很麻木。</p>
+          <p>然后就考上了。大学选了计算机。之后我再没正儿八经地学过物理，直到今天考完本科物理的最后一门考试——我意识到，最终要与物理告别了。</p>
+          <p>来到大学第二年，我觉得自己和身边人的心境都变得浮躁无比——正如高中数学老师张老师当年说的那样。不同的是，张老师那时这么说，纯粹是因为我们学习态度有问题；而现在的浮躁，更多来自AI的冲击。当考试和作业被大模型取代，当古法编程在编码智能体面前黯然失色，当具身智能被AGI一脚踹开，所有人一下子发现：自己熟悉的事正在被改变，花很大心思才掌握的技能正在消失，幻想过的未来来得太突然，谁都没准备好。</p>
+          <p>我比较认同《迷宫女士》（Lady of Mazes）里的描绘：一个后奇点世界，不同时代的社会虚拟地叠加在一起。这正是当下AI的氛围——不同的人活在时间的错位里。在AI上，99%的人活在一两年前的世界，1%活在今天，0.0001%活在未来。这种错位悄然体现在每一场“巨大变化”和每一个人身上。所有人都梦游一般地走向AI时代。我们，都在做梦。</p>
+          <p>梦会醒吗？什么时候醒？醒了会看见什么？我不知道。高中学物理时我最熟悉的那种感觉——通过努力就能有所收获的感觉——消失了。那三本手稿还在，一笔一划推出来的公式，如今模型几秒就能给出；我学得最认真、最纯粹的时候写下的东西，倒成了纪念品。我不清楚一个月之后会发生什么，只有每天拼尽全力赶上AI浪潮的步伐，才能勉强保住一丝希望。</p>
+
+          <div class="essay-strip" data-manuscripts></div>
+          <p>兜兜转转，我又站回了“怀疑努力”这一格。</p>
+          <p>现在的我，不相信天赋，相信命运，怀疑努力。</p>
+          <p>上海中心大厦的阻尼器还在摆动，替那栋楼吸收每一阵风的震荡。而我在这股浪潮里，暂时没有自己的阻尼器。</p>
+          <p>我们，走着瞧。</p>
+          <span class="essay-text__end" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="essay-figures" lang="zh-Hans"></div>
+
+      <dialog class="essay-lightbox">
+        <div class="essay-lightbox__frame">
+          <img alt="" />
+        </div>
+        <div class="essay-lightbox__controls">
+          <button class="essay-lightbox__nav essay-lightbox__nav--prev" type="button" aria-label="上一张 · Previous"><i class="ico" data-icon="arrow-left" aria-hidden="true"></i></button>
+          <p class="essay-lightbox__count" aria-live="polite"></p>
+          <button class="essay-lightbox__nav essay-lightbox__nav--next" type="button" aria-label="下一张 · Next"><i class="ico" data-icon="arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </dialog>
+
+      <footer class="essay-page__foot">
+        <a class="essay-page__back" href="/#notes">
+          <i class="ico" data-icon="arrow-left" aria-hidden="true"></i>
+          <span lang="zh-CN">全部随笔</span><span lang="en">All essays</span>
+        </a>
+        <button class="btn btn--ghost essay-page__share" type="button">
+          <i class="ico" data-icon="export" aria-hidden="true"></i>
+          <span lang="zh-CN">制作分享海报</span><span lang="en">Make a poster</span>
+        </button>
+      </footer>
+
+      <dialog class="poster">
+        <div class="poster__panel">
+          <header class="poster__head">
+            <h2><span lang="zh-CN">制作分享海报</span><span lang="en">Make a poster</span></h2>
+            <button class="poster__close" type="button" aria-label="关闭 · Close"><i class="ico" data-icon="x" aria-hidden="true"></i></button>
+          </header>
+
+          <div class="poster__controls">
+            <label class="poster__field">
+              <span><span lang="zh-CN">文字</span><span lang="en">Text</span></span>
+              <select class="poster__paragraphs"></select>
+            </label>
+            <fieldset class="poster__field">
+              <legend><span lang="zh-CN">配图</span><span lang="en">Picture</span></legend>
+              <div class="poster__images">
+                <label class="poster__choice poster__choice--none"><input type="radio" name="poster-picture" value="-1" checked /><span><span lang="zh-CN">无</span><span lang="en">None</span></span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <canvas class="poster__canvas" width="1080" height="1440"></canvas>
+
+          <footer class="poster__actions">
+            <button class="btn btn--primary poster__download" type="button"><span lang="zh-CN">导出图片</span><span lang="en">Save image</span></button>
+          </footer>
+        </div>
+      </dialog>
+    </article>
+  </main>
+
+  <!--@include src/partials/footer.html-->
+</body>
+</html>

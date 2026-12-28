@@ -24,6 +24,7 @@
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font: "Geist Variable", "Noto Sans SC Variable", system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", var(--font);
 
   color-scheme: light;
 }
@@ -919,7 +920,7 @@ h2 {
   }
 }
 
-/* ───────── Notes ───────── */
+/* ───────── Link rows ───────── */
 .note {
   display: flex;
   align-items: center;
@@ -957,6 +958,66 @@ h2 {
 
 .note:hover .ico {
   transform: translate(var(--s-4), calc(var(--s-4) * -1));
+}
+
+/* ───────── Essays ───────── */
+.essays {
+  max-width: 680px;
+}
+
+.essay-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-8) var(--s-16);
+  align-items: center;
+  padding-block: var(--s-24);
+  border-top: 1px solid var(--line);
+}
+
+.essays li:last-child .essay-link {
+  border-bottom: 1px solid var(--line);
+}
+
+.essay-link__title {
+  grid-column: 1;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  transition: color 300ms var(--ease);
+}
+
+.essay-link__excerpt {
+  grid-column: 1;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.essay-link__meta {
+  grid-column: 1;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.essay-link .ico {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  color: var(--muted);
+  transition: color 300ms var(--ease), transform 500ms var(--ease);
+}
+
+.essay-link:hover .essay-link__title,
+.essay-link:focus-visible .essay-link__title {
+  color: var(--accent);
+}
+
+.essay-link:hover .ico,
+.essay-link:focus-visible .ico {
+  color: var(--accent);
+  transform: translateX(var(--s-4));
 }
 
 /* ───────── Contact ───────── */
@@ -1051,7 +1112,9 @@ html[lang="zh-CN"] .menu a {
 
   .row:hover .row__arrow,
   .row:focus-visible .row__arrow,
-  .note:hover .ico {
+  .note:hover .ico,
+  .essay-link:hover .ico,
+  .essay-link:focus-visible .ico {
     transform: none;
   }
 

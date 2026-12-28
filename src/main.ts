@@ -7,13 +7,8 @@ import "@fontsource/monoton/latin-400.css";
 import "@fontsource/yeseva-one/latin-400.css";
 import "./style.css";
 
-import arrowUp from "@phosphor-icons/core/assets/regular/arrow-up.svg?raw";
-import arrowUpRight from "@phosphor-icons/core/assets/regular/arrow-up-right.svg?raw";
-import copy from "@phosphor-icons/core/assets/regular/copy.svg?raw";
-import envelopeSimple from "@phosphor-icons/core/assets/regular/envelope-simple.svg?raw";
-import githubLogo from "@phosphor-icons/core/assets/regular/github-logo.svg?raw";
-import translate from "@phosphor-icons/core/assets/regular/translate.svg?raw";
 import { mountBackground } from "./bg";
+import { mountShell } from "./shell";
 import { quotes } from "./quotes";
 
 const root = document.documentElement;
@@ -35,51 +30,7 @@ function pickForVisit(key: string, options: string[]) {
 
 $(".hero__name")!.dataset.face = pickForVisit("nameFace", ["swash", "calligraphy", "brush", "outline", "serif"]);
 
-/* Icons ─────────────────────────────────────────── */
-const icons: Record<string, string> = {
-  "arrow-up": arrowUp,
-  "arrow-up-right": arrowUpRight,
-  copy,
-  "envelope-simple": envelopeSimple,
-  "github-logo": githubLogo,
-  translate,
-};
-for (const el of $$("[data-icon]")) {
-  el.innerHTML = icons[el.dataset.icon ?? ""] ?? "";
-}
-
-/* Language ──────────────────────────────────────── */
-$("#lang-toggle")?.addEventListener("click", () => {
-  const next = root.dataset.lang === "en" ? "zh" : "en";
-  root.dataset.lang = next;
-  root.lang = next === "zh" ? "zh-CN" : "en";
-  try {
-    localStorage.setItem("lang", next);
-  } catch {
-    /* storage unavailable: the choice just won't persist */
-  }
-});
-
-/* Mobile menu ───────────────────────────────────── */
-const menu = $("#menu");
-const menuToggle = $<HTMLButtonElement>("#menu-toggle");
-
-function setMenu(open: boolean) {
-  menu?.classList.toggle("is-open", open);
-  menuToggle?.setAttribute("aria-expanded", String(open));
-  root.classList.toggle("menu-open", open);
-}
-
-menuToggle?.addEventListener("click", () => setMenu(menuToggle.getAttribute("aria-expanded") !== "true"));
-menu?.addEventListener("click", (e) => {
-  if ((e.target as HTMLElement).closest("a")) setMenu(false);
-});
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") setMenu(false);
-});
-window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
-  if (e.matches) setMenu(false);
-});
+mountShell();
 
 /* Current section in the nav ────────────────────── */
 const navLinks = $$<HTMLAnchorElement>(".nav__links a");
