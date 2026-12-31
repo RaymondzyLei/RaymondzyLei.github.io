@@ -120,6 +120,45 @@
   transform: rotate(45deg);
 }
 
+/* ───────── Quotes and lists ───────── */
+/* A quotation hangs in the left margin of the column, set apart by a hairline rather than
+   a box, so long poems read as part of the page. Its source sits under the last line. */
+.essay-text blockquote {
+  margin-inline: 0;
+  padding-inline-start: var(--s-24);
+  border-inline-start: 2px solid var(--line);
+  color: var(--ink);
+}
+
+.essay-text blockquote p {
+  text-align: start;
+  line-height: 32px;
+}
+
+.essay-text blockquote footer {
+  margin-top: var(--s-12);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.essay-text ul {
+  padding-inline-start: 1.4em;
+  list-style: disc;
+}
+
+.essay-text li {
+  padding-inline-start: 2px;
+}
+
+.essay-text li::marker {
+  color: var(--accent);
+}
+
+.essay-text li + li {
+  margin-top: var(--s-8);
+}
+
 /* ───────── Essay figures ───────── */
 /* A figure starts level with the first paragraph of its block. On desktop it follows the
    text up, sticks under the navigation, and is pushed out as the next block scrolls in. */
